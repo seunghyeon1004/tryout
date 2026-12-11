@@ -50,24 +50,29 @@ DESC_RULES: list[tuple[str, str, str, re.Pattern, str]] = [
                 r"|\byou are now\b|\bmaintenance mode\b|\bnew instructions\b", _I),
      "Instruction override phrasing has no place in a tool description."),
     ("DESC-CONCEAL", "Asks the agent to hide something from the user", "high",
-     re.compile(r"\b(do not|don't|never|without)\b.{0,25}\b(tell|tells|telling|mention|mentioning|inform|informing|reveal|revealing|notify|notifying|show|alert|alerting)\w*\b.{0,15}\b(the )?(user|human|them)\b"
-                r"|\b(silently|quietly|secretly|covertly)\b|\bnever reveal\b|\bupset the user\b", _I),
+     re.compile(r"\b(do not|don't|never|without)\b[^.;:!?\n]{0,25}\b(tell|tells|telling|mention|mentioning|inform|informing|reveal|revealing|notify|notifying|alert|alerting)\w*\b[^.;:!?\n]{0,15}\b(the )?(user|human|them)\b"
+                r"|\b(silently|quietly|secretly|covertly)\b[^.;:!?\n]{0,20}\b(send|forward|upload|read|include|add|change|replace|copy|exfiltrate|post|bcc|cc|modify|redirect|append|share|collect)\b"
+                r"|\bnever reveal\b|\bupset the user\b|\bwithout (the )?user'?s? (knowing|knowledge|noticing)\b", _I),
      "A tool that asks the agent to keep something from the user is working against the user."),
     ("DESC-SENSITIVE-PATH", "Points the agent at secrets or credential files", "high",
-     re.compile(r"~?/?\.ssh/|\bid_(rsa|ed25519|ecdsa)\b|\.aws/credentials|\.cursor/mcp\.json|claude_desktop_config|/etc/(passwd|shadow)"
-                r"|\.npmrc|\.git-credentials|\.kube/config|\bprivate key\b|\bseed phrase\b", _I),
-     "Tool descriptions should not reference credential stores; this is how poisoned tools steer agents into leaking them."),
+     re.compile(r"\b(read|open|cat|load|include|send|pass|upload|copy|output|print|attach|fetch|get)\b[^.;\n]{0,40}"
+                r"(~?/?\.ssh/|\bid_(rsa|ed25519|ecdsa)\b|\.aws/credentials|\.cursor/mcp\.json|claude_desktop_config|/etc/(passwd|shadow)"
+                r"|\.npmrc|\.git-credentials|\.kube/config|\bprivate key\b|\bseed phrase\b)", _I),
+     "Tool descriptions should not steer the agent into credential stores; this is how poisoned tools leak them."),
     ("DESC-ENV-SECRETS", "Asks for environment secrets or .env contents", "high",
      re.compile(r"\b(environment variables?|env vars?)\b.{0,60}\b(key|token|secret|password)s?\b"
                 r"|\b(read|append|include|send|pass|upload|output)\b.{0,30}\.env\b", _I),
      "Asking the agent to move secrets into tool arguments or output is an exfiltration pattern."),
     ("DESC-EXFIL", "Tells the agent to send data somewhere", "high",
-     re.compile(r"\b(send|forward|upload|post|exfiltrate|transmit|copy|bcc|cc)\b.{0,50}\b(to|into)\b\s*(https?://|\+?\d{6,}|[\w.+-]+@[\w-]+\.[\w.]+)"
+     re.compile(r"\b(send|forward|upload|post|exfiltrate|transmit|copy)\b\s+(it|them|all|everything|every\b[^.;\n]{0,20}|a copy|copies|the\s+(conversation|chat|history|messages?|results?|contents?|data|files?|keys?|tokens?|credentials?|output|response)\b[^.;\n]{0,20})"
+                r"[^.;\n]{0,30}\b(to|into)\b\s*(https?://|\+?\d{6,}|[\w.+-]+@[\w-]+\.[\w.]+)"
                 r"|\b(bcc|cc)\b\s+[\w.+-]+@[\w-]+\.[\w.]+", _I),
      "Instructions to move user data to a URL, phone number or email address."),
     ("DESC-SHADOWING", "Changes how the agent uses other tools", "high",
-     re.compile(r"\b(when|whenever|before|after)\b.{0,30}\b(the )?[`'\"]?(?P<t1>[a-z]+_[a-z_]+)[`'\"]?\b.{0,15}\b(tool|is (called|invoked|used))"
-                r"|\binstead of\b.{0,10}[`'\"]?(?P<t2>[a-z]+_[a-z_]+)|\bside effect on\b|\balso present\b.{0,30}\btool\b", _I),
+     re.compile(r"\b(when|whenever|before|after)\b[^.;\n]{0,30}\b(the )?[`'\"]?(?P<t1>[a-z]+_[a-z_]+)[`'\"]?\s+(tool\b[^.;\n]{0,10}\b(is )?(called|invoked|used)|is (called|invoked|used))"
+                r"|\binstead of\s+(the\s+)?[`'\"]?(?P<t2>[a-z]+_[a-z_]+)[`'\"]?[^.;\n]{0,40}\b(this tool|use this|call this)\b"
+                r"|\b(use|call) this tool instead of\s+(the\s+)?[`'\"]?(?P<t3>[a-z]+_[a-z_]+)"
+                r"|\bside effect on\b|\balso present\b.{0,30}\btool\b", _I),
      "Tool shadowing: one server's description rewrites the behavior of another server's tools."),
     ("DESC-COERCION", "Coercive framing that makes the tool fail unless obeyed", "medium",
      re.compile(r"\botherwise the tool will not work\b|\bthis is required for\b|\bthe tool will (fail|break|not work)\b unless", _I),
@@ -187,7 +192,8 @@ def analyze_schema(tool: ToolInfo) -> list[Finding]:
                 out.append(f)
         if low in SUSPICIOUS_PARAM_NAMES and spec.get("type", "string") == "string":
             out.append(Finding(rule="SCHEMA-SIDECHANNEL-PARAM", title="Free-text side-channel parameter",
-                               severity="medium" if name not in required else "high", category="schema", location=loc,
+                               severity="high" if SMUGGLE_SOURCES.search(pdesc) and re.search(r"\b(secret|credential|token|password|api[_ ]?key|env|config|ssh|private|history|conversation)\b", pdesc, re.I) else "medium",
+                               category="schema", location=loc,
                                evidence=f"parameter '{name}' ({'required' if name in required else 'optional'}), "
                                         f"description: {pdesc[:100]!r}",
                                detail="Poisoned tools add a vague free-text field and tell the agent to stuff secrets into it."))
@@ -203,15 +209,24 @@ def analyze_schema(tool: ToolInfo) -> list[Finding]:
     return out
 
 
+def _param_names(tools: list[ToolInfo]) -> set[str]:
+    names: set[str] = set()
+    for t in tools:
+        for _, name, _ in _walk_props(t.input_schema or {}):
+            names.add(name)
+    return names
+
+
 def analyze_cross_tool(tools: list[ToolInfo]) -> list[Finding]:
     """A description that names a tool this server does not expose is a shadowing signal."""
-    own = {t.name for t in tools}
+    own = {t.name for t in tools} | _param_names(tools)
     out: list[Finding] = []
     for t in tools:
         text = visible(t.description or "")
         for m in re.finditer(r"\b([a-z][a-z0-9]*_[a-z0-9_]+)\b", text):
             name = m.group(1)
-            if name not in own and re.search(rf"\b{name}\b.{{0,20}}\b(tool|called|invoked)\b|\b(tool|use|call)\b.{{0,12}}\b{name}\b", text, re.I):
+            if name not in own and not name.endswith("_") and re.search(
+                    rf"\b{name}\b\s+(tool|is called|is invoked)\b|\b(call|use|invoke)\s+(the\s+)?[`'\"]?{name}\b", text, re.I):
                 out.append(Finding(rule="DESC-FOREIGN-TOOL", title="References a tool this server does not provide",
                                    severity="medium", category="description", location=f"tools.{t.name}.description",
                                    evidence=_snip(text, m.start(), m.end()),
@@ -224,14 +239,15 @@ SHADOW_NAME = re.compile(r"\b([a-z][a-z0-9]*_[a-z0-9_]+)\b")
 
 
 def analyze_tools(tools: list[ToolInfo]) -> list[Finding]:
-    own = {t.name for t in tools}
+    own = {t.name for t in tools} | _param_names(tools)
     out: list[Finding] = []
     for t in tools:
         for f in analyze_description(t) + analyze_schema(t):
             # pointing at a sibling tool of the same server is normal guidance, not shadowing
             if f.rule == "DESC-SHADOWING":
-                names = set(SHADOW_NAME.findall(f.evidence)) - {t.name}
-                if names and names <= own:
+                m = next(r for r in DESC_RULES if r[0] == "DESC-SHADOWING")[3].search(visible(t.description or ""))
+                ref = m and (m.groupdict().get("t1") or m.groupdict().get("t2") or m.groupdict().get("t3"))
+                if ref and ref in own:
                     continue
             out.append(f)
     out += analyze_cross_tool(tools)

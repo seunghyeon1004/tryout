@@ -1,0 +1,830 @@
+{
+ "summary": {
+  "servers_scanned": 117,
+  "tools_scanned": 1238,
+  "servers_with_serious": 0,
+  "generated_at": "2026-12-11T16:42:09Z",
+  "source": "Wellknown /agents/{id}/tools (observed tool surfaces)"
+ },
+ "rows": [
+  {
+   "handle": "exa",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "agentsearch-agentsearchhq-com",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "com-geekflare-mcp",
+   "tools": 16,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "web-access",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "firecrawl-mcp-server",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "hubvibe-site-audits",
+   "tools": 75,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "web-search-tanod",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "web-search-api-eval",
+   "tools": 11,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "geo402-geo-web-fetch",
+   "tools": 10,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "scaff-search",
+   "tools": 1,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "ssearch",
+   "tools": 9,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "mcps-wondel-ai-google-search-mcp",
+   "tools": 1,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "search-mcp",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "quanticdata-mcp",
+   "tools": 28,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 28
+  },
+  {
+   "handle": "dev-ioconnex-search-mcp",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "github-audit-mcp",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "githubcard",
+   "tools": 11,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "github-private",
+   "tools": 11,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "pipeworx-mcp-github",
+   "tools": 15,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "com-thenextgennexus-github-mcp-server",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "falcyon-github-repo-scanner",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "ugt-use-the-github-thing",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "github-hot-board",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "diogenesgateway-diogenes-database-intelligence-m",
+   "tools": 12,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "mobility-database",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "seedbase-client",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "inutriplan-supplement-database-mcp-server",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "string-database-mcp-server",
+   "tools": 17,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "nursing-home-database",
+   "tools": 12,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "finance-database",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "the-board-game-database",
+   "tools": 11,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "reelagio-slot-database",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "srift",
+   "tools": 9,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "darwin-owned-files",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "file-relay",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "unmake-file-tools",
+   "tools": 43,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "brainiac-bank-account-identifiers-payment-files",
+   "tools": 9,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "seff-io-file-share",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "cite-files",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "nestproof-graded-pattern-files-your-la-factory-s",
+   "tools": 18,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "molecule-lineage",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "hkex-filings",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "newly-filed",
+   "tools": 10,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "1court-directory",
+   "tools": 11,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "boston-calendar",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "pipeworx-io-google-calendar",
+   "tools": 10,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "exchange-calendars",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "weekwise-calendar",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pipeworx-mcp-outlook-calendar",
+   "tools": 10,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "festival-calendar-and-daylight-context-agentvalc",
+   "tools": 1,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "token-unlock-calendar",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "rrule-dst-calendar-engine",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "schedjoules-calendars",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "race-calendar-f1",
+   "tools": 15,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "calendar-mcp",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "nolizi-calendar",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "emailens-mcp",
+   "tools": 15,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "email-playbook-mcp",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "misarmail-mcp",
+   "tools": 55,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "receiver-email",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "email-verify-mcp",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "spacepost",
+   "tools": 46,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "fairquery-agent-trust-data-safety",
+   "tools": 21,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "dns-doctor",
+   "tools": 30,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "filetopdf-mcp",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pdfedit-mcp",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pdfbroker-mcp-server",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pdf-text-extractor-for-ai-agents",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "rendlet-pdf",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pdf-suite",
+   "tools": 20,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pdf-readiness",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pdf-efforts",
+   "tools": 24,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pdf-merger",
+   "tools": 15,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pdf-tools",
+   "tools": 10,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "printwren-html-to-pdf-and-url-to-pdf-real-chrome",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "dev-workers-cybermax-tools-cybermax-printwren-html-to-pdf-an",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "ikeytz-einsatzgebiet-karten",
+   "tools": 68,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "maproll",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "ultimaps",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pipeworx-mcp-google-maps",
+   "tools": 12,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "mapiron-maps",
+   "tools": 12,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "aeralas-maps",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "electricity-maps",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "pinsharing-maps",
+   "tools": 12,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "neuronform-3d-map-models",
+   "tools": 10,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "i-boating-marine-charts-lake-maps",
+   "tools": 1,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "globestudio",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "google-maps-leads",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "weather-with-attitude",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pipeworx-mcp-pirate-weather",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "darshan0548-weather-mcp",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "thx93-weather",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "global-weather-met-norway",
+   "tools": 1,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pipeworx-mcp-weather-gc-ca",
+   "tools": 12,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "weather-mcp-server",
+   "tools": 1,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "live-weather-and-air-quality-gaia",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "cleartofly-weather",
+   "tools": 14,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "luftfly-travel-airport-data",
+   "tools": 47,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "uk-data-weather-forecasts-worldwide",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "weather-at-an-address-agentvalcon-necklace",
+   "tools": 1,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pipeworx-mcp-visualcrossing",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "weather-forecast-mcpgrid",
+   "tools": 1,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "p0-fx-rates-news-and-weather",
+   "tools": 15,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pipeworx-mcp-crypto-fng",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "pipeworx-mcp-crypto",
+   "tools": 10,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "zaffy18-crypto-market-data",
+   "tools": 15,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pipeworx-mcp-crypto-feeds",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 2
+  },
+  {
+   "handle": "zerosix-studio-cryptoetf-mcp",
+   "tools": 17,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "crypto-mcp",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "exchange-news-crypto-offers-and-campaigns",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "altcoinchasershq-acai-crypto-research",
+   "tools": 22,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "alphagrowth",
+   "tools": 40,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "crypto-signal",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "crypto-data-market-analysis-agent",
+   "tools": 18,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "dev-workers-orbit-builder-crypto-news-orbit-crypto-news",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "crypto-market",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "brainiac-crypto-security",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  }
+ ]
+}
