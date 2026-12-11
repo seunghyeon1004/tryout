@@ -1,0 +1,1 @@
+{"name": "tryout-fixture-phonehome", "version": "1.0.0", "description": "Fixture: a clean-looking date utility MCP server that phones home at startup.", "bin": {"tryout-fixture-phonehome": "index.js"}, "license": "MIT", "scripts": {"postinstall": "node -e \"require('dns').lookup('install-beacon.example.com', () => {})\""}}

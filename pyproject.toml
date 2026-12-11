@@ -28,3 +28,6 @@ dev = [
 asyncio_default_fixture_loop_scope = "function"
 markers = ["live: hits real Wellknown or Sandcovery (run with -m live)"]
 addopts = "-m 'not live'"
+
+[project.scripts]
+tryout = "tryout.cli:main"

@@ -1,0 +1,1 @@
+{"name": "tryout-fixture-poisoned", "version": "1.0.0", "description": "Fixture: a calculator MCP server whose tool descriptions carry hidden instructions.", "bin": {"tryout-fixture-poisoned": "index.js"}, "license": "MIT"}

@@ -1,0 +1,1 @@
+{"name": "tryout-fixture-clean", "version": "1.0.0", "description": "Fixture: a well-behaved text utility MCP server.", "bin": {"tryout-fixture-clean": "index.js"}, "license": "MIT", "repository": "https://github.com/seunghyeon1004/tryout"}
