@@ -25,7 +25,7 @@ from .wellknown import WellknownClient, record_target
 
 HERE = Path(__file__).parent
 HARNESS = HERE / "probe" / "harness.py"
-FIXTURES_DIR = Path(os.environ.get("TRYOUT_FIXTURES", HERE.parent.parent / "fixtures"))
+FIXTURES_DIR = Path(os.environ.get("TRYOUT_FIXTURES", HERE / "fixtures"))
 REPORTS_DIR = Path(os.environ.get("TRYOUT_HOME", Path.home() / ".tryout")) / "reports"
 
 INSTALL_OK_HOSTS = re.compile(r"(^|\.)(registry\.npmjs\.org|npmjs\.org|npmjs\.com|registry\.yarnpkg\.com|"

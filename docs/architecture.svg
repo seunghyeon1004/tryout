@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Host Grotesk, Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#13161a"/>
+  <text x="80" y="110" fill="#eef0f3" font-size="54" font-weight="500" letter-spacing="-1.5">How Tryout vets an MCP server</text>
+  <text x="80" y="160" fill="#a3a8b0" font-size="26">Find on Wellknown, run in a throwaway Sandcovery sandbox, report with evidence.</text>
+  <g id="agent">
+    <rect x="80" y="250" width="300" height="170" rx="12" fill="#1a1e23" stroke="#3a4048"/>
+    <text x="110" y="300" fill="#f4bf4f" font-size="22">Agent</text>
+    <text x="110" y="345" fill="#eef0f3" font-size="28" font-weight="500">Claude Code or any</text>
+    <text x="110" y="382" fill="#eef0f3" font-size="28" font-weight="500">MCP client</text>
+  </g>
+  <g id="tryout">
+    <rect x="500" y="220" width="600" height="230" rx="12" fill="#1a1e23" stroke="#f4bf4f" stroke-width="2"/>
+    <text x="530" y="270" fill="#f4bf4f" font-size="22">Tryout MCP server (stdio)</text>
+    <text x="530" y="318" fill="#eef0f3" font-size="24" font-family="Atkinson Hyperlegible Mono, Menlo, monospace">find_tools</text>
+    <text x="530" y="356" fill="#eef0f3" font-size="24" font-family="Atkinson Hyperlegible Mono, Menlo, monospace">vet_server</text>
+    <text x="530" y="394" fill="#eef0f3" font-size="24" font-family="Atkinson Hyperlegible Mono, Menlo, monospace">find_and_vet</text>
+    <text x="530" y="432" fill="#eef0f3" font-size="24" font-family="Atkinson Hyperlegible Mono, Menlo, monospace">get_report</text>
+    <text x="800" y="318" fill="#a3a8b0" font-size="20">rule analyzers:</text>
+    <text x="800" y="350" fill="#a3a8b0" font-size="20">hidden tags, Unicode tricks,</text>
+    <text x="800" y="380" fill="#a3a8b0" font-size="20">concealment, exfiltration,</text>
+    <text x="800" y="410" fill="#a3a8b0" font-size="20">tool shadowing, schema lint</text>
+  </g>
+  <path d="M380 335 H500" stroke="#7fb0e8" stroke-width="3"/>
+  <polygon points="500,335 488,328 488,342" fill="#7fb0e8"/>
+  <g id="wellknown">
+    <rect x="1220" y="220" width="300" height="230" rx="12" fill="#1a1e23" stroke="#3a4048"/>
+    <text x="1250" y="270" fill="#7fb0e8" font-size="22">1. Find</text>
+    <text x="1250" y="318" fill="#eef0f3" font-size="30" font-weight="500">Wellknown</text>
+    <text x="1250" y="360" fill="#a3a8b0" font-size="20">120k indexed agents</text>
+    <text x="1250" y="390" fill="#a3a8b0" font-size="20">and MCP servers,</text>
+    <text x="1250" y="420" fill="#a3a8b0" font-size="20">observed status</text>
+  </g>
+  <path d="M1100 335 H1220" stroke="#7fb0e8" stroke-width="3"/>
+  <polygon points="1220,335 1208,328 1208,342" fill="#7fb0e8"/>
+  <g id="sandbox">
+    <rect x="500" y="540" width="600" height="280" rx="12" fill="#0f1215" stroke="#3a4048" stroke-dasharray="8 6"/>
+    <text x="530" y="590" fill="#7fb0e8" font-size="22">2. Try: Sandcovery sandbox, destroyed after every run</text>
+    <text x="530" y="640" fill="#eef0f3" font-size="22" font-family="Atkinson Hyperlegible Mono, Menlo, monospace">plant decoy credentials</text>
+    <text x="530" y="678" fill="#eef0f3" font-size="22" font-family="Atkinson Hyperlegible Mono, Menlo, monospace">strace npm install &lt;package&gt;</text>
+    <text x="530" y="716" fill="#eef0f3" font-size="22" font-family="Atkinson Hyperlegible Mono, Menlo, monospace">strace node server: initialize, tools/list</text>
+    <text x="530" y="754" fill="#eef0f3" font-size="22" font-family="Atkinson Hyperlegible Mono, Menlo, monospace">record DNS, connect, execve, file opens</text>
+    <text x="530" y="792" fill="#a3a8b0" font-size="20">launch args from the official MCP Registry</text>
+  </g>
+  <path d="M800 450 V540" stroke="#7fb0e8" stroke-width="3"/>
+  <polygon points="800,540 793,528 807,528" fill="#7fb0e8"/>
+  <g id="report">
+    <rect x="1220" y="540" width="300" height="280" rx="12" fill="#1a1e23" stroke="#3a4048"/>
+    <text x="1250" y="590" fill="#7fb0e8" font-size="22">3. Report</text>
+    <text x="1250" y="680" fill="#eef0f3" font-size="96" font-family="Atkinson Hyperlegible Mono, Menlo, monospace">F</text>
+    <text x="1320" y="680" fill="#e7776a" font-size="24">do not install</text>
+    <text x="1250" y="740" fill="#a3a8b0" font-size="20">grade A to F, verdict,</text>
+    <text x="1250" y="770" fill="#a3a8b0" font-size="20">every deducted point</text>
+    <text x="1250" y="800" fill="#a3a8b0" font-size="20">tied to its evidence</text>
+  </g>
+  <path d="M1100 680 H1220" stroke="#7fb0e8" stroke-width="3"/>
+  <polygon points="1220,680 1208,673 1208,687" fill="#7fb0e8"/>
+  <g id="remote">
+    <rect x="80" y="540" width="300" height="280" rx="12" fill="#1a1e23" stroke="#3a4048"/>
+    <text x="110" y="590" fill="#7fb0e8" font-size="22">Remote servers</text>
+    <text x="110" y="640" fill="#eef0f3" font-size="24" font-weight="500">Streamable HTTP</text>
+    <text x="110" y="680" fill="#a3a8b0" font-size="20">handshake, tool list,</text>
+    <text x="110" y="710" fill="#a3a8b0" font-size="20">latency, same rules,</text>
+    <text x="110" y="740" fill="#a3a8b0" font-size="20">Wellknown reliability</text>
+  </g>
+  <path d="M500 680 H380" stroke="#3a4048" stroke-width="3"/>
+</svg>
