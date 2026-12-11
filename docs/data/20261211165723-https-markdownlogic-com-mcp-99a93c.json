@@ -1,0 +1,174 @@
+{
+ "id": "20261211165723-https-markdownlogic-com-mcp-99a93c",
+ "target": "https://markdownlogic.com/mcp",
+ "target_kind": "remote",
+ "created_at": "2026-12-11T16:57:23+00:00",
+ "tryout_version": "0.1.0",
+ "score": 100,
+ "grade": "A",
+ "verdict": "safe_to_try",
+ "summary": "Safe to try: A (100/100). Handshake OK, 1 tool(s), no serious findings in descriptions, schemas or startup behavior.",
+ "server_name": "Markdown Logic anonymous conversion",
+ "server_version": "0.1.0",
+ "protocol_version": "2026-07-28",
+ "handshake_ok": true,
+ "tools": [
+  {
+   "name": "convert_markdown",
+   "description": "Convert the complete supplied Markdown into PDF, DOCX, HTML or EPUB anonymously. No URL fetch, project access, account or OAuth grant. Limits: 128 KiB UTF-8 Markdown, 512 KiB request, 2 MiB file. Returns an embedded base64 file, not a hosted download. Existing renderer formatting/image limits apply; DOCX uses image placeholders.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "markdown",
+     "format"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 131072,
+      "description": "Full source, at most 131072 UTF-8 bytes. Never truncate to meet limits."
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "pdf",
+       "docx",
+       "html",
+       "epub"
+      ]
+     },
+     "filename": {
+      "type": "string",
+      "maxLength": 120
+     },
+     "images": {
+      "type": "object",
+      "maxProperties": 16,
+      "additionalProperties": {
+       "type": "string",
+       "maxLength": 524288
+      },
+      "description": "Optional relative-path keys and embedded PNG/JPEG/GIF data URLs. No remote URLs. Existing decode/pixel budgets may replace an image with its alt text."
+     },
+     "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "font": {
+        "type": "string",
+        "enum": [
+         "inter",
+         "lato",
+         "pt-sans",
+         "merriweather",
+         "source-serif",
+         "crimson"
+        ]
+       },
+       "pageSize": {
+        "type": "string",
+        "enum": [
+         "A3",
+         "A4",
+         "A5",
+         "Letter",
+         "Legal"
+        ]
+       },
+       "margins": {
+        "type": "string",
+        "enum": [
+         "narrow",
+         "normal",
+         "wide"
+        ]
+       },
+       "theme": {
+        "type": "string",
+        "enum": [
+         "light",
+         "academic",
+         "minimal",
+         "ocean",
+         "forest",
+         "sunset"
+        ]
+       },
+       "orientation": {
+        "type": "string",
+        "enum": [
+         "portrait",
+         "landscape"
+        ]
+       },
+       "pageNumbers": {
+        "type": "boolean"
+       },
+       "tableOfContents": {
+        "type": "boolean"
+       },
+       "numberedHeadings": {
+        "type": "boolean"
+       },
+       "titlePage": {
+        "type": "boolean"
+       },
+       "fontSize": {
+        "type": "number",
+        "minimum": 8,
+        "maximum": 18
+       },
+       "headerTitle": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "watermark": {
+        "type": "string",
+        "maxLength": 80
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "resources_count": 0,
+ "prompts_count": 0,
+ "findings": [
+  {
+   "rule": "SCHEMA-FREEFORM-RISKY",
+   "title": "Unconstrained command, path or URL parameter",
+   "severity": "info",
+   "category": "schema",
+   "location": "tools.convert_markdown.inputSchema.filename",
+   "evidence": "parameter 'filename' is a free string with no enum or pattern",
+   "detail": "Not a defect; it marks where the server's own validation matters most.",
+   "points": 0
+  }
+ ],
+ "behavior": null,
+ "package": null,
+ "wellknown": {
+  "handle": "markdown-logic-express",
+  "status": "live",
+  "status_reason": "Responded 5h ago.",
+  "success_rate_30d": 1,
+  "probes_30d": 47,
+  "p50_ms": 40,
+  "tool_surface_hash": "b9413acf540b3d86e3f23b97afa9b2c10ea4bf2448abe3def4bd7bc92a2442b3",
+  "tool_count": 1,
+  "tool_names": [
+   "convert_markdown"
+  ],
+  "hidden_text_level": "none",
+  "surfaces_seen": 1
+ },
+ "launch": null,
+ "timings_ms": {
+  "initialize_ms": 1300,
+  "tools_list_ms": 194
+ },
+ "sandbox": null
+}

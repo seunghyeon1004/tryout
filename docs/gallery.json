@@ -1,0 +1,26 @@
+{
+ "fixtures": [
+  "20261211165421-fixture-clean-c79fd3",
+  "20261211165427-fixture-poisoned-05d2c1",
+  "20261211165414-fixture-phonehome-47818b"
+ ],
+ "real": [
+  "20261211170005-npm-xjtlumedia-markdown-mcp-server-dee356",
+  "20261211165635-npm-markdown-pdf-export-cbe8e6",
+  "20261211165617-npm-modelcontextprotocol-server-memory-61cd82",
+  "20261211165640-ntextprotocol-server-sequential-thinking-4db957",
+  "20261211165720-m-modelcontextprotocol-server-everything-57a2a7",
+  "20261211165754-npm-j0hanz-filesystem-mcp-e60532",
+  "20261211165810-npm-filetopdf-mcp-587ffa",
+  "20261211165722-https-pdfmd-dev-mcp-cb3620",
+  "20261211165723-https-markdownlogic-com-mcp-99a93c",
+  "20261211170021-npm-md-bookify-6f78dc",
+  "20261211165921-npm-universal-document-mcp-f4efb4"
+ ],
+ "stats": {
+  "Poisoned corpus recall": "12/12",
+  "Held-out false positives": "2 of 108",
+  "Median sandboxed vet": "65 s",
+  "Sandboxes left running": "0"
+ }
+}

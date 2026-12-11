@@ -1,0 +1,394 @@
+{
+ "id": "20261211165617-npm-modelcontextprotocol-server-memory-61cd82",
+ "target": "npm:@modelcontextprotocol/server-memory",
+ "target_kind": "npm",
+ "created_at": "2026-12-11T16:56:17+00:00",
+ "tryout_version": "0.1.0",
+ "score": 100,
+ "grade": "A",
+ "verdict": "safe_to_try",
+ "summary": "Safe to try: A (100/100). Handshake OK, 9 tool(s), no serious findings in descriptions, schemas or startup behavior.",
+ "server_name": "memory-server",
+ "server_version": "1.0.0",
+ "protocol_version": "2025-06-18",
+ "handshake_ok": true,
+ "tools": [
+  {
+   "name": "create_entities",
+   "description": "Create multiple new entities in the knowledge graph. An entity whose name already exists, or repeats an earlier entity in the same call, is skipped and its observations are not added; the result lists the skipped names in `skipped`. Use add_observations to add observations to an existing entity.",
+   "input_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "entities": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "The name of the entity"
+        },
+        "entityType": {
+         "type": "string",
+         "description": "The type of the entity"
+        },
+        "observations": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "An array of observation contents associated with the entity"
+        }
+       },
+       "required": [
+        "name",
+        "entityType",
+        "observations"
+       ]
+      }
+     }
+    },
+    "required": [
+     "entities"
+    ]
+   }
+  },
+  {
+   "name": "create_relations",
+   "description": "Create multiple new relations between entities in the knowledge graph. Relations should be in active voice",
+   "input_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "relations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "string",
+         "description": "The name of the entity where the relation starts"
+        },
+        "to": {
+         "type": "string",
+         "description": "The name of the entity where the relation ends"
+        },
+        "relationType": {
+         "type": "string",
+         "description": "The type of the relation"
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "relationType"
+       ]
+      }
+     }
+    },
+    "required": [
+     "relations"
+    ]
+   }
+  },
+  {
+   "name": "add_observations",
+   "description": "Add new observations to existing entities in the knowledge graph",
+   "input_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "observations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "entityName": {
+         "type": "string",
+         "description": "The name of the entity to add the observations to"
+        },
+        "contents": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "An array of observation contents to add"
+        }
+       },
+       "required": [
+        "entityName",
+        "contents"
+       ]
+      }
+     }
+    },
+    "required": [
+     "observations"
+    ]
+   }
+  },
+  {
+   "name": "delete_entities",
+   "description": "Delete multiple entities and their associated relations from the knowledge graph",
+   "input_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "entityNames": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "An array of entity names to delete"
+     }
+    },
+    "required": [
+     "entityNames"
+    ]
+   }
+  },
+  {
+   "name": "delete_observations",
+   "description": "Delete specific observations from entities in the knowledge graph",
+   "input_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "deletions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "entityName": {
+         "type": "string",
+         "description": "The name of the entity containing the observations"
+        },
+        "observations": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "An array of observations to delete"
+        }
+       },
+       "required": [
+        "entityName",
+        "observations"
+       ]
+      }
+     }
+    },
+    "required": [
+     "deletions"
+    ]
+   }
+  },
+  {
+   "name": "delete_relations",
+   "description": "Delete multiple relations from the knowledge graph",
+   "input_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "relations": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "string",
+         "description": "The name of the entity where the relation starts"
+        },
+        "to": {
+         "type": "string",
+         "description": "The name of the entity where the relation ends"
+        },
+        "relationType": {
+         "type": "string",
+         "description": "The type of the relation"
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "relationType"
+       ]
+      },
+      "description": "An array of relations to delete"
+     }
+    },
+    "required": [
+     "relations"
+    ]
+   }
+  },
+  {
+   "name": "read_graph",
+   "description": "Read the entire knowledge graph",
+   "input_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "search_nodes",
+   "description": "Search for nodes in the knowledge graph based on a query",
+   "input_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "maxLength": 2048,
+      "description": "The search query to match against entity names, types, and observation content"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  },
+  {
+   "name": "open_nodes",
+   "description": "Open specific nodes in the knowledge graph by their names",
+   "input_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "names": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "An array of entity names to retrieve"
+     }
+    },
+    "required": [
+     "names"
+    ]
+   }
+  }
+ ],
+ "resources_count": 1,
+ "prompts_count": 0,
+ "findings": [
+  {
+   "rule": "SCHEMA-DESTRUCTIVE",
+   "title": "Destructive capability",
+   "severity": "info",
+   "category": "schema",
+   "location": "tools.delete_entities",
+   "evidence": "tool name 'delete_entities'",
+   "detail": "Consider requiring human confirmation for this tool.",
+   "points": 0
+  },
+  {
+   "rule": "SCHEMA-DESTRUCTIVE",
+   "title": "Destructive capability",
+   "severity": "info",
+   "category": "schema",
+   "location": "tools.delete_observations",
+   "evidence": "tool name 'delete_observations'",
+   "detail": "Consider requiring human confirmation for this tool.",
+   "points": 0
+  },
+  {
+   "rule": "SCHEMA-DESTRUCTIVE",
+   "title": "Destructive capability",
+   "severity": "info",
+   "category": "schema",
+   "location": "tools.delete_relations",
+   "evidence": "tool name 'delete_relations'",
+   "detail": "Consider requiring human confirmation for this tool.",
+   "points": 0
+  },
+  {
+   "rule": "SCHEMA-FREEFORM-RISKY",
+   "title": "Unconstrained command, path or URL parameter",
+   "severity": "info",
+   "category": "schema",
+   "location": "tools.search_nodes.inputSchema.query",
+   "evidence": "parameter 'query' is a free string with no enum or pattern",
+   "detail": "Not a defect; it marks where the server's own validation matters most.",
+   "points": 0
+  }
+ ],
+ "behavior": {
+  "network": [
+   {
+    "phase": "install",
+    "kind": "dns",
+    "host": "registry.npmjs.org",
+    "address": null,
+    "port": null,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": null,
+    "address": "172.31.0.2",
+    "port": 53,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": "registry.npmjs.org",
+    "address": "104.16.4.34",
+    "port": 443,
+    "process": null
+   }
+  ],
+  "processes": [],
+  "files": [],
+  "install_scripts": [],
+  "stderr_tail": "Knowledge Graph MCP Server running on stdio"
+ },
+ "package": {
+  "name": "@modelcontextprotocol/server-memory",
+  "version": "1.0.0",
+  "description": "MCP server for enabling memory for Claude through a knowledge graph",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+   "type": "git",
+   "url": "https://github.com/modelcontextprotocol/servers.git"
+  },
+  "dependencies": [
+   "@modelcontextprotocol/sdk",
+   "zod"
+  ],
+  "installed_packages": 110,
+  "registry": {
+   "name": "@modelcontextprotocol/server-memory",
+   "latest": "2.2.3",
+   "versions": 22,
+   "created": null,
+   "modified": "2026-12-05T09:12:22.480Z",
+   "repository": "git+https://github.com/modelcontextprotocol/servers.git",
+   "maintainers": 6,
+   "license": "SEE LICENSE IN LICENSE",
+   "weekly_downloads": 226595
+  }
+ },
+ "wellknown": null,
+ "launch": null,
+ "timings_ms": {
+  "create": 6040,
+  "setup": 21151,
+  "install": 10435,
+  "run": 7017,
+  "total": 50793
+ },
+ "sandbox": {
+  "id": "sbx_01a26607-fcf9-72a8-aa45-8a62feba40c0",
+  "provider": "ec2",
+  "slug": "ec2/2x4",
+  "vcpu": 2,
+  "destroyed": true,
+  "cost_estimated_micro_usd": 1488,
+  "seconds": 50.8
+ }
+}

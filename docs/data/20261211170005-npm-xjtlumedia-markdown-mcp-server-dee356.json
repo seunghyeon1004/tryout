@@ -1,0 +1,821 @@
+{
+ "id": "20261211170005-npm-xjtlumedia-markdown-mcp-server-dee356",
+ "target": "npm:@xjtlumedia/markdown-mcp-server",
+ "target_kind": "npm",
+ "created_at": "2026-12-11T17:00:05+00:00",
+ "tryout_version": "0.1.0",
+ "score": 100,
+ "grade": "A",
+ "verdict": "safe_to_try",
+ "summary": "Safe to try: A (100/100). Handshake OK, 34 tool(s), no serious findings in descriptions, schemas or startup behavior.",
+ "server_name": "markdown-formatter-mcp",
+ "server_version": "1.0.0",
+ "protocol_version": "2025-06-18",
+ "handshake_ok": true,
+ "tools": [
+  {
+   "name": "harmonize_markdown",
+   "description": "Standardize and normalize Markdown syntax without changing the document's meaning. Re-formats headers (ATX-style), normalizes list markers to '-', enforces fenced code blocks with backticks, and applies consistent indentation. Side effects: when output_path is provided, writes the harmonized Markdown to disk (creates parent directories as needed, overwrites existing files). When output_path is omitted, returns the harmonized text as a string with no file I/O. Returns: harmonized Markdown string (if no output_path), or JSON with { success, file_path, file_size_bytes, format } (if output_path set). Use this tool when you need to clean up inconsistent Markdown formatting before further processing. Prefer convert_to_md with harmonize=true if you also need to save the result, as it combines both steps. Not suitable for converting Markdown to other formats — use the convert_to_* tools instead.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_txt",
+   "description": "Convert Markdown to plain text by stripping all formatting — removes headers, bold/italic markers, links, images, code fences, and HTML tags. The result is a human-readable plain-text string with no markup. This is a destructive conversion: formatting information is permanently lost. Side effects: when output_path is provided, writes the plain text to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns the plain text string directly. Returns: plain text string (if no output_path), or JSON { success, file_path, file_size_bytes, format } (if output_path set). Use this instead of convert_to_md when you need formatting-free content (e.g. for indexing, search, or clipboard). Use convert_to_html or convert_to_pdf if you need to preserve the document's visual structure.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_rtf",
+   "description": "Convert Markdown to Rich Text Format (RTF). Produces an RTF document string preserving basic formatting: bold, italic, headers (as styled paragraphs), lists, and code blocks. Side effects: when output_path is provided, writes the RTF file to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns the raw RTF markup as a string. Returns: RTF markup string (if no output_path), or JSON { success, file_path, file_size_bytes, format } (if output_path set). Use this when the target application requires RTF (e.g. legacy word processors, email clients). Prefer convert_to_docx for modern Word documents, or convert_to_html for web display.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_latex",
+   "description": "Convert Markdown to LaTeX source code. Produces a LaTeX document fragment with \\section, \\textbf, \\textit, \\begin{itemize}/\\begin{enumerate} list environments, verbatim code blocks, and table environments. KaTeX math expressions in the Markdown are passed through as native LaTeX math. Side effects: when output_path is provided, writes the .tex file to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns the LaTeX source as a string. Returns: LaTeX source string (if no output_path), or JSON { success, file_path, file_size_bytes, format } (if output_path set). Use this when you need to embed content in a LaTeX workflow or compile to PDF via pdflatex/xelatex externally. For direct PDF output without a LaTeX toolchain, use convert_to_pdf instead.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_docx",
+   "description": "Convert Markdown to a Microsoft Word DOCX file. Produces a binary .docx document with styled headings, bold/italic text, numbered and bulleted lists, and code formatting. This is a binary format — output_path should almost always be provided. Side effects: when output_path is provided, writes the DOCX binary to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns a JSON object with { format: 'docx', file_size_bytes, hint, base64_preview } — the hint will tell you to re-call with output_path to save the file. Returns: JSON write-confirmation (if output_path set), or JSON binary-guidance object (if omitted). Use this for Word-compatible documents. Prefer convert_to_rtf for legacy word processors, convert_to_pdf for read-only distribution, or convert_to_html for web.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.docx') where the binary file will be saved. Parent directories are created automatically. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned. If omitted, a JSON object with { format, file_size_bytes, hint, base64_preview } is returned — the hint will instruct you to call the tool again with output_path to save the file. Binary formats (DOCX) should almost always specify output_path."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_pdf",
+   "description": "Convert Markdown to a PDF document. Renders the Markdown as styled HTML (GFM tables, KaTeX math) and then prints it to PDF via a headless Chromium browser (Puppeteer). Requires a locally installed Chrome, Edge, or Chromium — set PUPPETEER_EXECUTABLE_PATH env var to override auto-detection. This is a binary format — output_path should almost always be provided. Side effects: launches a transient headless browser process for rendering (no network requests are made for the conversion itself, though the HTML references a CDN KaTeX stylesheet which may be fetched). When output_path is provided, writes the PDF to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns JSON { format: 'pdf', file_size_bytes, hint, base64_preview }. Returns: JSON write-confirmation (if output_path set), or JSON binary-guidance object (if omitted). Use this for high-fidelity, print-ready document output. Prefer convert_to_html for web-viewable output, convert_to_docx for editable documents, or convert_to_latex for LaTeX toolchains.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.pdf') where the binary file will be saved. Parent directories are created automatically. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned. If omitted, a JSON object with { format, file_size_bytes, hint, base64_preview } is returned — the hint will instruct you to call the tool again with output_path to save the file. Binary formats (PDF) should almost always specify output_path."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_image",
+   "description": "Convert Markdown to a PNG image. Renders the Markdown as styled HTML (GFM tables, KaTeX math) and takes a full-page screenshot via a headless Chromium browser (Puppeteer). Requires a locally installed Chrome, Edge, or Chromium — set PUPPETEER_EXECUTABLE_PATH env var to override auto-detection. This is a binary format — output_path should almost always be provided. Side effects: launches a transient headless browser process (no persistent state; may fetch KaTeX CDN stylesheet). When output_path is provided, writes the PNG to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns JSON { format: 'png', file_size_bytes, hint, base64_preview }. Returns: JSON write-confirmation (if output_path set), or JSON binary-guidance object (if omitted). Use this when you need a visual snapshot of the rendered Markdown (e.g. for embedding in chat, previews, social cards). Prefer convert_to_pdf for paginated print output, or convert_to_html for interactive web content.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.png') where the binary file will be saved. Parent directories are created automatically. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned. If omitted, a JSON object with { format, file_size_bytes, hint, base64_preview } is returned — the hint will instruct you to call the tool again with output_path to save the file. Binary formats (PNG) should almost always specify output_path."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_csv",
+   "description": "Extract tables from Markdown and convert them to CSV format. Parses GFM pipe-tables from the input and outputs comma-separated values. If the Markdown contains multiple tables, they are concatenated with a blank line separator. Non-table content is ignored. If the Markdown contains no tables, returns an empty string. Side effects: when output_path is provided, writes the CSV to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns the CSV text directly as a string. Returns: CSV text string (if no output_path), or JSON { success, file_path, file_size_bytes, format } (if output_path set). Use this for lightweight tabular export or when downstream tools expect CSV. Prefer convert_to_xlsx for Excel-compatible spreadsheets with multiple sheets, or convert_to_json for structured data.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_json",
+   "description": "Convert Markdown to a structured JSON representation. Parses the document into a JSON object with the document title as the root key, containing arrays of section objects with headings, paragraphs, lists, code blocks, and tables. Useful for programmatic analysis or feeding structured content into other systems. Side effects: when output_path is provided, writes the JSON to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns the JSON string directly. Returns: JSON string (if no output_path), or JSON { success, file_path, file_size_bytes, format } (if output_path set). Use this when you need a machine-readable AST-like representation of the Markdown content. Prefer convert_to_xml for XML-based interchange, or convert_to_csv/convert_to_xlsx for tabular data extraction.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "title": {
+      "type": "string",
+      "description": "Optional. A document title string. Used as the root element name or document metadata title in the output. Defaults to 'document' if omitted."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_xml",
+   "description": "Convert Markdown to an XML document. Parses the Markdown into a structured XML tree with a root element named after the title parameter, containing <section>, <heading>, <paragraph>, <list>, <code>, and <table> elements. Produces well-formed XML with an <?xml?> declaration. Side effects: when output_path is provided, writes the XML to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns the XML string directly. Returns: XML string (if no output_path), or JSON { success, file_path, file_size_bytes, format } (if output_path set). Use this for XML-based data interchange or when downstream systems require XML input. Prefer convert_to_json for JSON APIs, convert_to_html for XHTML/web content, or convert_to_csv for flat tabular data.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "title": {
+      "type": "string",
+      "description": "Optional. The root XML element name and document title. Must be a valid XML element name (no spaces or special characters). Defaults to 'document' if omitted."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_xlsx",
+   "description": "Convert Markdown tables to a Microsoft Excel XLSX spreadsheet. Parses GFM pipe-tables from the input and creates an Excel workbook. Each table becomes a sheet in the workbook. Non-table content is ignored. If the Markdown contains no tables, produces an empty workbook. This is a binary format — output_path should almost always be provided. Side effects: when output_path is provided, writes the XLSX binary to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns JSON { format: 'xlsx', file_size_bytes, hint, base64_preview }. Returns: JSON write-confirmation (if output_path set), or JSON binary-guidance object (if omitted). Use this when you need a full Excel file with formatting. Prefer convert_to_csv for lightweight plain-text tabular export, or convert_to_json for structured programmatic access.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.xlsx') where the binary file will be saved. Parent directories are created automatically. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned. If omitted, a JSON object with { format, file_size_bytes, hint, base64_preview } is returned — the hint will instruct you to call the tool again with output_path to save the file. Binary formats (XLSX) should almost always specify output_path."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_html",
+   "description": "Convert Markdown to a complete, styled HTML document. Renders GFM (tables, task lists, strikethrough) and KaTeX math into semantic HTML with an embedded stylesheet for clean presentation. The output is a full <!DOCTYPE html> document with <head> (charset, KaTeX CSS CDN link, inline styles) and <body>. Side effects: when output_path is provided, writes the HTML file to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns the full HTML string directly. Returns: HTML document string (if no output_path), or JSON { success, file_path, file_size_bytes, format } (if output_path set). Use this when you need a file saved to disk or when you need the full document. Prefer generate_html if you only need the HTML string returned directly (no file I/O) and want inline styles without a CDN link. Prefer convert_to_pdf for print-ready output, or convert_to_image for a visual snapshot.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_md",
+   "description": "Export Markdown content, optionally harmonizing its formatting first. When harmonize=false (default), returns the input Markdown unchanged. When harmonize=true, applies the same normalization as harmonize_markdown (ATX-style headers, '-' list markers, fenced code blocks, consistent indentation) before returning. Side effects: when output_path is provided, writes the Markdown to disk (creates parent directories, overwrites existing files). When output_path is omitted, returns the Markdown string directly. Returns: Markdown string (if no output_path), or JSON { success, file_path, file_size_bytes, format } (if output_path set). Use this when you want to save Markdown to a file (with or without cleanup). Prefer harmonize_markdown if you only want to normalize formatting without saving to disk. Use the convert_to_* family for other output formats.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "harmonize": {
+      "type": "boolean",
+      "description": "Optional. When true, normalizes Markdown syntax (ATX headers, '-' list markers, fenced code blocks, consistent indentation) before returning or saving. When false or omitted, the Markdown is passed through unchanged. Defaults to false."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "generate_html",
+   "description": "Generate a complete, self-contained HTML document from Markdown with all styles inlined. Renders GFM (tables, task lists, strikethrough) and KaTeX math into a full HTML page with an embedded <style> block and a KaTeX CSS CDN link. Returns the HTML string directly — no file is written to disk. Side effects: none. This tool is read-only and performs no file I/O. Returns: a complete HTML document string (<!DOCTYPE html>…</html>) with inline styles, ready for rendering in a browser. The optional title parameter sets the <title> tag in the HTML <head> section. Use this when you need styled HTML output returned as a string (e.g., for embedding in responses or previewing). Prefer convert_to_html when you need to write the HTML to a file on disk. Prefer convert_to_pdf or convert_to_image for non-HTML visual output formats.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "title": {
+      "type": "string",
+      "description": "Optional. Sets the <title> tag in the HTML document's <head> section. Displayed in browser tabs and bookmarks. Defaults to 'Document' if omitted."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_slack",
+   "description": "Convert Markdown to Slack mrkdwn format. Transforms bold (**) to single asterisks, italic to underscores, links to Slack <url|text> syntax, and headers to bold text. Use this when pasting formatted content into Slack messages.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_discord",
+   "description": "Convert Markdown to Discord-compatible format. Transforms headers to styled bold/underline text that renders correctly in Discord messages. Code blocks and basic formatting are preserved.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_jira",
+   "description": "Convert Markdown to JIRA wiki markup. Transforms headers to h1./h2., bold to single asterisks, code blocks to {code} blocks, links to [text|url], and lists to JIRA * and # syntax.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_confluence",
+   "description": "Convert Markdown to Confluence wiki markup. Similar to JIRA but includes Confluence-specific {info}, {note} panels and {code:language=x} syntax.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_asciidoc",
+   "description": "Convert Markdown to AsciiDoc format. Transforms headers to = syntax, code blocks to ---- delimited blocks, links to url[text] syntax, and images to image::url[alt] directives.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_rst",
+   "description": "Convert Markdown to reStructuredText (RST) format. Transforms headers to underlined text, code blocks to .. code-block:: directives, and links to RST reference syntax.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_mediawiki",
+   "description": "Convert Markdown to MediaWiki markup. Transforms headers to == syntax, bold to triple quotes, code to <syntaxhighlight> tags, and tables to {| wikitable format.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_bbcode",
+   "description": "Convert Markdown to BBCode format. Transforms formatting to [b], [i], [s], [code], [url], [img] tags. Used for forum posts on phpBB, vBulletin, and similar platforms.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_textile",
+   "description": "Convert Markdown to Textile markup format. Used by Redmine, older versions of Basecamp, and some CMS platforms.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_orgmode",
+   "description": "Convert Markdown to Emacs Org Mode format. Transforms headers to * syntax, bold to *text*, code blocks to #+BEGIN_SRC/#+END_SRC, and links to [[url][text]] syntax.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "convert_to_email_html",
+   "description": "Convert Markdown to email-optimized HTML with all styles inlined. Produces HTML compatible with Outlook, Gmail, Apple Mail, and other email clients. No external CSS dependencies. Wraps content in a responsive email table layout.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The raw Markdown source text to convert. Supports GitHub-Flavored Markdown (tables, task lists, strikethrough) and KaTeX math expressions. Pass the full document content as a string, not a file path."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "html_to_markdown",
+   "description": "Convert HTML to Markdown. Performs round-trip import of HTML content back to Markdown format. Handles headings, tables, lists, code blocks, links, images, and inline formatting. Useful for importing web content or converting HTML emails to Markdown.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "html": {
+      "type": "string",
+      "description": "The HTML content to convert to Markdown. Can be a full HTML document or a fragment."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "html"
+    ]
+   }
+  },
+  {
+   "name": "repair_markdown",
+   "description": "Repair broken Markdown from LLM output or copy-paste. Fixes unclosed code fences, broken tables (mismatched columns, missing separators), stray emphasis markers, missing heading spaces, inconsistent list indentation, broken links, and excessive whitespace.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The potentially broken Markdown text to repair."
+     },
+     "output_path": {
+      "type": "string",
+      "description": "Optional. Absolute or relative file path (e.g. './output.txt') where the result will be saved. Parent directories are created automatically. If omitted, the converted text content is returned directly in the response as a string. If provided, the file is written to disk and a JSON summary with { success, file_path, file_size_bytes, format } is returned instead."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "lint_markdown",
+   "description": "Lint Markdown and report issues. Returns a JSON array of lint issues found in the document, each with line number, column, severity (error/warning/info), rule name, message, and fixable flag. Checks for: missing heading spaces, trailing whitespace, inconsistent list markers, hard tabs, multiple blank lines, bare URLs, unclosed emphasis, and unclosed code fences.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The Markdown text to lint."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "extract_code_blocks",
+   "description": "Extract all code blocks from a Markdown document. Returns a JSON array of code blocks, each with language, code content, and start/end line numbers. Useful for extracting code snippets from LLM responses or documentation.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The Markdown text to extract code blocks from."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "extract_links",
+   "description": "Extract all links and images from a Markdown document. Returns a JSON array with link text, URL, line number, and type (inline, reference, image, autolink). Useful for link checking, SEO analysis, or extracting references.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The Markdown text to extract links from."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "generate_toc",
+   "description": "Generate a Table of Contents from Markdown headings. Returns a Markdown-formatted TOC with indented links to each heading. Handles duplicate heading slugs. The max_depth parameter controls the deepest heading level to include.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The Markdown text to generate a TOC from."
+     },
+     "max_depth": {
+      "type": "number",
+      "description": "Maximum heading depth to include (1-6, default: 6)."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "analyze_document",
+   "description": "Analyze a Markdown document and return comprehensive statistics. Returns JSON with: line/word/character/paragraph/sentence counts, heading/code block/table/link/image/list/blockquote counts, and estimated reading time in minutes.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The Markdown text to analyze."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "extract_structure",
+   "description": "Extract the full structure of a Markdown document. Returns JSON with document statistics, heading outline, code block summary (language, line count, positions), and link summary (totals by type, unique URL count). Provides a bird's-eye view of document architecture.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The Markdown text to extract structure from."
+     }
+    },
+    "required": [
+     "markdown"
+    ]
+   }
+  },
+  {
+   "name": "batch_convert",
+   "description": "Batch convert multiple markdown documents to multiple output formats in a single call. Supports all conversion formats: txt, csv, json, xml, xlsx, latex, rtf, docx, pdf, html, md, email_html, slack, discord, jira, confluence, asciidoc, rst, mediawiki, bbcode, textile, orgmode. Each item in the batch is processed independently — one failure does not stop the rest. Results include per-item success/error status. When output_dir is provided, files are saved to disk in subdirectories per input document. Without output_dir, text format results are returned inline; binary formats return base64.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "description": "Array of markdown documents to convert. Each item has 'markdown' (required) and 'title' (optional, used for filename and metadata).",
+      "items": {
+       "type": "object",
+       "properties": {
+        "markdown": {
+         "type": "string",
+         "description": "The markdown content to convert"
+        },
+        "title": {
+         "type": "string",
+         "description": "Document title (used for filename and metadata). Defaults to 'document'"
+        }
+       },
+       "required": [
+        "markdown"
+       ]
+      }
+     },
+     "formats": {
+      "type": "array",
+      "description": "Array of target format IDs. Valid values: txt, csv, json, xml, xlsx, latex, rtf, docx, pdf, html, md, email_html, slack, discord, jira, confluence, asciidoc, rst, mediawiki, bbcode, textile, orgmode",
+      "items": {
+       "type": "string"
+      }
+     },
+     "output_dir": {
+      "type": "string",
+      "description": "Optional base directory to save converted files. Files saved as: {output_dir}/{title}/{title}.{ext}. If omitted, results are returned inline."
+     }
+    },
+    "required": [
+     "items",
+     "formats"
+    ]
+   }
+  }
+ ],
+ "resources_count": 2,
+ "prompts_count": 6,
+ "findings": [],
+ "behavior": {
+  "network": [
+   {
+    "phase": "install",
+    "kind": "dns",
+    "host": "registry.npmjs.org",
+    "address": null,
+    "port": null,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": null,
+    "address": "172.31.0.2",
+    "port": 53,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": "registry.npmjs.org",
+    "address": "104.16.10.34",
+    "port": 443,
+    "process": null
+   }
+  ],
+  "processes": [],
+  "files": [],
+  "install_scripts": [],
+  "stderr_tail": ""
+ },
+ "package": {
+  "name": "@xjtlumedia/markdown-mcp-server",
+  "version": "2.3.1",
+  "description": "AI Answer Copier — MCP Server with 34 tools: batch convert, PDF, DOCX, HTML, Slack, Discord, JIRA, Confluence, AsciiDoc, RST, MediaWiki, BBCode, Textile, Org Mode, Email HTML, CSV, JSON, XML, XLSX, LaTeX, RTF, and more. Plus document analysis, repair/lint, and HTML import.",
+  "license": "MIT",
+  "repository": {
+   "type": "git",
+   "url": "https://github.com/XJTLUmedia/AI_answer_copier.git"
+  },
+  "dependencies": [
+   "@modelcontextprotocol/sdk",
+   "docx",
+   "puppeteer-core",
+   "rehype-katex",
+   "rehype-parse",
+   "rehype-stringify",
+   "remark-gfm",
+   "remark-math",
+   "remark-parse",
+   "remark-rehype",
+   "remark-stringify",
+   "unified",
+   "xlsx",
+   "zod"
+  ],
+  "installed_packages": 301,
+  "registry": {
+   "name": "@xjtlumedia/markdown-mcp-server",
+   "latest": "2.3.1",
+   "versions": 12,
+   "created": null,
+   "modified": "2026-04-09T05:21:45.339Z",
+   "repository": "git+https://github.com/XJTLUmedia/AI_answer_copier.git",
+   "maintainers": 1,
+   "license": "MIT",
+   "weekly_downloads": 77
+  }
+ },
+ "wellknown": {
+  "handle": "markdown-formatter",
+  "status": "unknown",
+  "status_reason": "Distributed as a package to run locally; no network endpoint to check.",
+  "success_rate_30d": null,
+  "probes_30d": 0,
+  "p50_ms": null,
+  "tool_surface_hash": null,
+  "tool_count": null,
+  "tool_names": [],
+  "hidden_text_level": null,
+  "surfaces_seen": 0
+ },
+ "launch": {
+  "source": "MCP Registry",
+  "registry_name": "io.github.XJTLUmedia/markdown-formatter",
+  "args": [],
+  "env_placeholders": []
+ },
+ "timings_ms": {
+  "create": 22805,
+  "setup": 29311,
+  "install": 21243,
+  "run": 13953,
+  "total": 94529
+ },
+ "sandbox": {
+  "id": "sbx_01a2660a-cc50-76a5-afb1-6a61bc505e9a",
+  "provider": "ec2",
+  "slug": "ec2/2x4",
+  "vcpu": 2,
+  "destroyed": true,
+  "cost_estimated_micro_usd": 956,
+  "seconds": 94.5
+ }
+}

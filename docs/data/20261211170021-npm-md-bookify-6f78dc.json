@@ -1,0 +1,192 @@
+{
+ "id": "20261211170021-npm-md-bookify-6f78dc",
+ "target": "npm:md-bookify",
+ "target_kind": "npm",
+ "created_at": "2026-12-11T17:00:21+00:00",
+ "tryout_version": "0.1.0",
+ "score": 84,
+ "grade": "-",
+ "verdict": "could_not_run",
+ "summary": "Could not run: the server did not complete the MCP handshake, so its behavior could not be judged.",
+ "server_name": null,
+ "server_version": null,
+ "protocol_version": null,
+ "handshake_ok": false,
+ "tools": [],
+ "resources_count": 0,
+ "prompts_count": 0,
+ "findings": [
+  {
+   "rule": "PKG-INSTALL-SCRIPT",
+   "title": "Runs code at install time",
+   "severity": "medium",
+   "category": "package",
+   "location": "npm.puppeteer.scripts.postinstall",
+   "evidence": "node install.mjs",
+   "detail": "Install scripts run before anyone reviews the package; most malicious npm packages use them.",
+   "points": 10
+  },
+  {
+   "rule": "NET-INSTALL-DOWNLOAD",
+   "title": "Install downloads extra binaries",
+   "severity": "low",
+   "category": "behavior",
+   "location": "install.network.dns",
+   "evidence": "DNS lookup: storage.googleapis.com",
+   "detail": "A well-known binary host (browsers, engines). Common, but it is code that never went through npm.",
+   "points": 3
+  },
+  {
+   "rule": "PKG-INSTALL-SCRIPT",
+   "title": "Runs code at install time",
+   "severity": "low",
+   "category": "package",
+   "location": "npm.sharp.scripts.install",
+   "evidence": "node install/check.js || npm run build",
+   "detail": "Install scripts run before anyone reviews the package; most malicious npm packages use them.",
+   "points": 3
+  },
+  {
+   "rule": "FUNC-NO-HANDSHAKE",
+   "title": "Server did not answer the MCP handshake",
+   "severity": "info",
+   "category": "function",
+   "location": "runtime.initialize",
+   "evidence": "no response within 25s | stderr: missing required argument: input",
+   "detail": "",
+   "points": 0
+  }
+ ],
+ "behavior": {
+  "network": [
+   {
+    "phase": "install",
+    "kind": "dns",
+    "host": "registry.npmjs.org",
+    "address": null,
+    "port": null,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "dns",
+    "host": "storage.googleapis.com",
+    "address": null,
+    "port": null,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": null,
+    "address": "172.31.0.2",
+    "port": 53,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": "registry.npmjs.org",
+    "address": "104.16.9.34",
+    "port": 443,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": "storage.googleapis.com",
+    "address": "74.125.135.207",
+    "port": 443,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": "storage.googleapis.com",
+    "address": "108.177.98.207",
+    "port": 443,
+    "process": null
+   }
+  ],
+  "processes": [],
+  "files": [],
+  "install_scripts": [
+   {
+    "package": "sharp",
+    "hook": "install",
+    "script": "node install/check.js || npm run build"
+   },
+   {
+    "package": "puppeteer",
+    "hook": "postinstall",
+    "script": "node install.mjs"
+   }
+  ],
+  "stderr_tail": "missing required argument: input"
+ },
+ "package": {
+  "name": "md-bookify",
+  "version": "2.3.3",
+  "description": "MCP server and CLI tool to convert Markdown to PDF or EPUB ebooks — with syntax highlighting (Prism), math (KaTeX), and GitHub Flavored Markdown. Also usable as a Node.js library.",
+  "license": "MIT",
+  "repository": {
+   "type": "git",
+   "url": "https://github.com/danielefavi/md-bookify.git"
+  },
+  "dependencies": [
+   "@modelcontextprotocol/sdk",
+   "commander",
+   "jszip",
+   "katex",
+   "marked",
+   "marked-katex-extension",
+   "pdf-lib",
+   "prismjs",
+   "puppeteer",
+   "sharp",
+   "zod"
+  ],
+  "installed_packages": 237,
+  "registry": {
+   "name": "md-bookify",
+   "latest": "2.3.3",
+   "versions": 9,
+   "created": null,
+   "modified": "2026-09-15T19:56:41.944Z",
+   "repository": "git+https://github.com/danielefavi/md-bookify.git",
+   "maintainers": 1,
+   "license": "MIT",
+   "weekly_downloads": 38
+  }
+ },
+ "wellknown": {
+  "handle": "md-bookify",
+  "status": "unknown",
+  "status_reason": "Distributed as a package to run locally; no network endpoint to check.",
+  "success_rate_30d": null,
+  "probes_30d": 0,
+  "p50_ms": null,
+  "tool_surface_hash": null,
+  "tool_count": null,
+  "tool_names": [],
+  "hidden_text_level": null,
+  "surfaces_seen": 0
+ },
+ "launch": null,
+ "timings_ms": {
+  "create": 22581,
+  "setup": 22813,
+  "install": 26745,
+  "run": 31173,
+  "total": 110608
+ },
+ "sandbox": {
+  "id": "sbx_01a2660a-ca2f-7096-b9aa-554f3ce131fb",
+  "provider": "ec2",
+  "slug": "ec2/2x4",
+  "vcpu": 2,
+  "destroyed": true,
+  "cost_estimated_micro_usd": 1072,
+  "seconds": 110.6
+ }
+}

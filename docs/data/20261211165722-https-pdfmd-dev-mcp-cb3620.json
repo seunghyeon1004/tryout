@@ -1,0 +1,81 @@
+{
+ "id": "20261211165722-https-pdfmd-dev-mcp-cb3620",
+ "target": "https://pdfmd.dev/mcp",
+ "target_kind": "remote",
+ "created_at": "2026-12-11T16:57:22+00:00",
+ "tryout_version": "0.1.0",
+ "score": 100,
+ "grade": "A",
+ "verdict": "safe_to_try",
+ "summary": "Safe to try: A (100/100). Handshake OK, 1 tool(s), no serious findings in descriptions, schemas or startup behavior.",
+ "server_name": "pdfmd",
+ "server_version": "1.0.1",
+ "protocol_version": "2025-11-25",
+ "handshake_ok": true,
+ "tools": [
+  {
+   "name": "convert_pdf_url",
+   "description": "Use when someone asks to read, quote or summarize a PDF that sits at a public web link, or wants it as Markdown or HTML for research or a coding project. Returns extracted text, page and table counts, and whether scanned pages were found. It does not OCR scanned pages and it cannot open private links or local files. The reply holds at most 20,000 Markdown characters and marks a longer result as an excerpt; the whole PDF counts toward the API page allowance.",
+   "input_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "maxLength": 2048,
+      "format": "uri"
+     },
+     "format": {
+      "description": "markdown (default), html or both. html is a fragment you can embed.",
+      "type": "string",
+      "enum": [
+       "markdown",
+       "html",
+       "both"
+      ]
+     }
+    },
+    "required": [
+     "url"
+    ]
+   }
+  }
+ ],
+ "resources_count": 0,
+ "prompts_count": 0,
+ "findings": [
+  {
+   "rule": "SCHEMA-FREEFORM-RISKY",
+   "title": "Unconstrained command, path or URL parameter",
+   "severity": "info",
+   "category": "schema",
+   "location": "tools.convert_pdf_url.inputSchema.url",
+   "evidence": "parameter 'url' is a free string with no enum or pattern",
+   "detail": "Not a defect; it marks where the server's own validation matters most.",
+   "points": 0
+  }
+ ],
+ "behavior": null,
+ "package": null,
+ "wellknown": {
+  "handle": "dev-pdfmd-pdf-to-markdown",
+  "status": "live",
+  "status_reason": "Responded 14h ago.",
+  "success_rate_30d": 1,
+  "probes_30d": 63,
+  "p50_ms": 195,
+  "tool_surface_hash": "940750ba98d323dfbcc2087605e4d7a46a80c3192d14d4c489e9af13dd9ee733",
+  "tool_count": 1,
+  "tool_names": [
+   "convert_pdf_url"
+  ],
+  "hidden_text_level": "none",
+  "surfaces_seen": 6
+ },
+ "launch": null,
+ "timings_ms": {
+  "initialize_ms": 561,
+  "tools_list_ms": 534
+ },
+ "sandbox": null
+}

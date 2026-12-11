@@ -338,7 +338,8 @@ def _summary(r: Report) -> str:
                    "do_not_install": "Do not install", "could_not_run": "Could not run"}[r.verdict]
     sev = [f for f in r.findings if f.severity in ("critical", "high")]
     if sev:
-        reasons = "; ".join(sorted({f.title.lower() for f in sev}))[:300]
+        titles = sorted({f.title.lower() for f in sev})
+        reasons = "; ".join(titles[:4]) + (f"; and {len(titles) - 4} more" if len(titles) > 4 else "")
         return f"{verdict_txt}: {r.grade} ({r.score}/100). {len(sev)} serious finding(s): {reasons}."
     if not r.handshake_ok:
         return f"{verdict_txt}: the server did not complete the MCP handshake, so its behavior could not be judged."

@@ -1,0 +1,107 @@
+{
+ "id": "20261211165921-npm-universal-document-mcp-f4efb4",
+ "target": "npm:universal-document-mcp",
+ "target_kind": "npm",
+ "created_at": "2026-12-11T16:59:21+00:00",
+ "tryout_version": "0.1.0",
+ "score": 100,
+ "grade": "-",
+ "verdict": "could_not_run",
+ "summary": "Could not run: the server did not complete the MCP handshake, so its behavior could not be judged.",
+ "server_name": null,
+ "server_version": null,
+ "protocol_version": null,
+ "handshake_ok": false,
+ "tools": [],
+ "resources_count": 0,
+ "prompts_count": 0,
+ "findings": [
+  {
+   "rule": "FUNC-INSTALL-FAILED",
+   "title": "npm install failed in the sandbox",
+   "severity": "info",
+   "category": "function",
+   "location": "install",
+   "evidence": "otice New major version of npm available! 10.9.0 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\nnpm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-11T16_59_10_121Z-debug-0.log\n",
+   "detail": "",
+   "points": 0
+  }
+ ],
+ "behavior": {
+  "network": [
+   {
+    "phase": "install",
+    "kind": "dns",
+    "host": "registry.npmjs.org",
+    "address": null,
+    "port": null,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": null,
+    "address": "172.31.0.2",
+    "port": 53,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": "registry.npmjs.org",
+    "address": "104.16.6.34",
+    "port": 443,
+    "process": null
+   }
+  ],
+  "processes": [],
+  "files": [],
+  "install_scripts": [],
+  "stderr_tail": ""
+ },
+ "package": {
+  "name": "universal-document-mcp",
+  "dependencies": [],
+  "installed_packages": 0,
+  "registry": {
+   "name": "universal-document-mcp",
+   "latest": "1.0.1",
+   "versions": 2,
+   "created": null,
+   "modified": "2025-06-26T10:21:47.498Z",
+   "repository": "git+https://github.com/augment-ai/universal-document-mcp.git",
+   "maintainers": 1,
+   "license": "MIT",
+   "weekly_downloads": 23
+  }
+ },
+ "wellknown": {
+  "handle": "universal-document-mcp",
+  "status": "unknown",
+  "status_reason": "Distributed as a package to run locally; no network endpoint to check.",
+  "success_rate_30d": null,
+  "probes_30d": 0,
+  "p50_ms": null,
+  "tool_surface_hash": null,
+  "tool_count": null,
+  "tool_names": [],
+  "hidden_text_level": null,
+  "surfaces_seen": 0
+ },
+ "launch": null,
+ "timings_ms": {
+  "create": 5310,
+  "setup": 28423,
+  "install": 10628,
+  "total": 50690
+ },
+ "sandbox": {
+  "id": "sbx_01a2660a-ca27-773c-9f4a-0a0f1a40efc7",
+  "provider": "ec2",
+  "slug": "ec2/2x4",
+  "vcpu": 2,
+  "destroyed": true,
+  "cost_estimated_micro_usd": 1488,
+  "seconds": 50.7
+ }
+}

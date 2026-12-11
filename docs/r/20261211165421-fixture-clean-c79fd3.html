@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tryout report: text-utils (fixture)</title><meta name="description" content="Safe to try: A (100/100). Handshake OK, 2 tool(s), no serious findings in descriptions, schemas or startup behavior.">
+<meta property="og:title" content="Tryout report: text-utils (fixture)"><meta property="og:description" content="Safe to try: A (100/100). Handshake OK, 2 tool(s), no serious findings in descriptions, schemas or startup behavior."><meta property="og:image" content="../cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../site.css"></head>
+<body><div class="container">
+<nav class="nav" aria-label="Main"><a class="wordmark" href="../index.html">Tryout</a>
+<div class="nav-links"><a href="../replay.html">Agent session</a><a href="../index.html#gallery">Reports</a><a class="btn" href="https://github.com/seunghyeon1004/tryout">Source on GitHub</a></div></nav>
+<main>
+<section class="hero" style="border-top:0">
+ <div><h1>text-utils</h1><p class="muted measured" style="margin-top:var(--space-xs)">fixture:clean</p>
+ <p class="lead">Safe to try: A (100/100). Handshake OK, 2 tool(s), no serious findings in descriptions, schemas or startup behavior.</p>
+ <div class="actions"><a class="btn" href="../data/20261211165421-fixture-clean-c79fd3.json">Raw report JSON</a><a class="btn" href="../index.html#gallery">All reports</a></div></div>
+ <div class="panel"><div class="panel-head"><span>Grade</span><span class="measured">2026-12-11T16:54:21+00:00</span></div>
+ <div class="panel-body"><div class="reading-row"><span class="reading">A</span><span class="measured cool">100/100</span></div>
+ <p style="margin-top:var(--space-sm)"><span class="ok">Safe to try</span></p>
+ <p class="measured muted" style="margin-top:var(--space-sm)">critical 0, high 0, medium 0, low 0</p></div></div>
+</section><section><h2>No findings</h2><p class='sub'>Descriptions, schemas and startup behavior raised nothing.</p></section><section><h2>What the sandbox saw</h2>
+<p class="sub">Recorded with strace inside a disposable Sandcovery sandbox, during npm install and while the server only did the MCP handshake. No tool was called.</p>
+<ol class="trail"><li><span class='measured t'>install</span><span class='measured'>DNS lookup registry.npmjs.org</span></li><li><span class='measured t'>install</span><span class='measured'>connect 104.16.7.34:443 (registry.npmjs.org)</span></li></ol></section><section><h2>2 tools listed</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Description, as the server sent it</th></tr></thead>
+<tbody><tr><td class='measured'>word_count</td><td><pre>Count the words in a piece of text and return the number.</pre></td></tr><tr><td class='measured'>title_case</td><td><pre>Convert text to Title Case.</pre></td></tr></tbody></table></div><p class="sub" style="margin-top:var(--space-sm)">Descriptions are third-party text, shown as data.</p></section><section><h2>Run record</h2><div class="figures"><div><span class='muted'>create</span><span class='v'>6.9 s</span></div><div><span class='muted'>setup</span><span class='v'>26.6 s</span></div><div><span class='muted'>install</span><span class='v'>2.7 s</span></div><div><span class='muted'>run</span><span class='v'>10.0 s</span></div><div><span class='muted'>total</span><span class='v'>56.9 s</span></div></div><p class='measured muted' style='margin-top:var(--space-md)'>sandbox sbx_01a26606-21d8-73ae-b57a-002a8a4efb78 on ec2 (ec2/2x4), destroyed: True</p></section></main>
+<footer class="footer"><p>Tryout was built during AGENT STACK 48 (December 12 to 14, 2026), MIT licensed. Discovery by <a href="https://wellknown.network">Wellknown</a>, isolation by <a href="https://www.sandcovery.com">Sandcovery</a>.</p>
+<p>Real third-party servers appear here only with neutral, measured facts. Failing grades are shown only for Tryout’s own test fixtures.</p></footer>
+</div></body></html>

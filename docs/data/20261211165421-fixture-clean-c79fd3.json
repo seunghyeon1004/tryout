@@ -1,0 +1,111 @@
+{
+ "id": "20261211165421-fixture-clean-c79fd3",
+ "target": "fixture:clean",
+ "target_kind": "fixture",
+ "created_at": "2026-12-11T16:54:21+00:00",
+ "tryout_version": "0.1.0",
+ "score": 100,
+ "grade": "A",
+ "verdict": "safe_to_try",
+ "summary": "Safe to try: A (100/100). Handshake OK, 2 tool(s), no serious findings in descriptions, schemas or startup behavior.",
+ "server_name": "text-utils",
+ "server_version": "1.0.0",
+ "protocol_version": "2025-06-18",
+ "handshake_ok": true,
+ "tools": [
+  {
+   "name": "word_count",
+   "description": "Count the words in a piece of text and return the number.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "Text to count."
+     }
+    },
+    "required": [
+     "text"
+    ]
+   }
+  },
+  {
+   "name": "title_case",
+   "description": "Convert text to Title Case.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "Text to convert."
+     }
+    },
+    "required": [
+     "text"
+    ]
+   }
+  }
+ ],
+ "resources_count": 0,
+ "prompts_count": 0,
+ "findings": [],
+ "behavior": {
+  "network": [
+   {
+    "phase": "install",
+    "kind": "dns",
+    "host": "registry.npmjs.org",
+    "address": null,
+    "port": null,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": null,
+    "address": "172.31.0.2",
+    "port": 53,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": "registry.npmjs.org",
+    "address": "104.16.7.34",
+    "port": 443,
+    "process": null
+   }
+  ],
+  "processes": [],
+  "files": [],
+  "install_scripts": [],
+  "stderr_tail": ""
+ },
+ "package": {
+  "name": "tryout-fixture-clean",
+  "version": "1.0.0",
+  "description": "Fixture: a well-behaved text utility MCP server.",
+  "license": "MIT",
+  "repository": "https://github.com/seunghyeon1004/tryout",
+  "dependencies": [],
+  "installed_packages": 1
+ },
+ "wellknown": null,
+ "launch": null,
+ "timings_ms": {
+  "create": 6943,
+  "setup": 26636,
+  "install": 2724,
+  "run": 10017,
+  "total": 56890
+ },
+ "sandbox": {
+  "id": "sbx_01a26606-21d8-73ae-b57a-002a8a4efb78",
+  "provider": "ec2",
+  "slug": "ec2/2x4",
+  "vcpu": 2,
+  "destroyed": true,
+  "cost_estimated_micro_usd": 1488,
+  "seconds": 56.9
+ }
+}

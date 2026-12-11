@@ -1,0 +1,379 @@
+{
+ "id": "20261211165810-npm-filetopdf-mcp-587ffa",
+ "target": "npm:filetopdf-mcp",
+ "target_kind": "npm",
+ "created_at": "2026-12-11T16:58:10+00:00",
+ "tryout_version": "0.1.0",
+ "score": 94,
+ "grade": "A",
+ "verdict": "safe_to_try",
+ "summary": "Safe to try: A (94/100). Handshake OK, 4 tool(s), no serious findings in descriptions, schemas or startup behavior.",
+ "server_name": "filetopdf",
+ "server_version": "0.1.1",
+ "protocol_version": "2025-06-18",
+ "handshake_ok": true,
+ "tools": [
+  {
+   "name": "get_account",
+   "description": "Check the FileToPDF connection and return the plan, remaining conversion credits, and subscription status. Free — never costs credits. Call it to verify the API key works, or after a failed conversion to see whether credits ran out. No API key yet? Anyone can get one free, in one click, at https://filetopdf.dev (10 free conversions, no signup).",
+   "input_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "convert_file",
+   "description": "Convert a document at a public URL into a PDF. Handles Office documents (DOCX, XLSX, PPTX, ODT, RTF, TXT, CSV…), images (PNG, JPG, WebP…), web pages/HTML files, Markdown files, and existing PDFs (passthrough) — the conversion engine is auto-detected from the file extension. Use this when the source lives at a URL; for raw HTML or Markdown strings use convert_html / convert_markdown instead. Returns the PDF as an embedded application/pdf resource (optionally also written to disk via save_path). Costs 1 credit on success; failed conversions are free.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Public http(s) URL of the file to download and convert."
+     },
+     "landscape": {
+      "type": "boolean",
+      "description": "Render in landscape orientation. (Pro/Scale/trial only.)"
+     },
+     "nativePageRanges": {
+      "type": "string",
+      "description": "Page ranges to include, e.g. \"1-3\"."
+     },
+     "password": {
+      "type": "string",
+      "description": "Password to open a protected source document."
+     },
+     "pdfa": {
+      "type": "string",
+      "description": "PDF/A conformance level, e.g. \"PDF/A-2b\". (Pro/Scale/trial only.)"
+     },
+     "pdfua": {
+      "type": "boolean",
+      "description": "Produce an accessible PDF/UA document."
+     },
+     "userPassword": {
+      "type": "string",
+      "description": "Password required to open the resulting PDF."
+     },
+     "ownerPassword": {
+      "type": "string",
+      "description": "Owner password controlling permissions on the resulting PDF."
+     },
+     "save_path": {
+      "type": "string",
+      "description": "Optional absolute path to also write the PDF to on disk."
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+   }
+  },
+  {
+   "name": "convert_html",
+   "description": "Render a raw HTML string into a pixel-perfect PDF with a real Chromium engine — ideal for generating invoices, reports, receipts, certificates, letters, and other documents from templates. Optional css is injected into the document <head>; full layout control via paper size, margins, landscape, scale, page ranges, background printing, PDF/A archival conformance, and password protection. Returns the PDF as an embedded application/pdf resource (optionally also written to disk via save_path). Costs 1 credit on success; failed conversions are free.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "html": {
+      "type": "string",
+      "description": "The HTML markup to render."
+     },
+     "css": {
+      "type": "string",
+      "description": "Optional CSS, injected into the document <head>."
+     },
+     "landscape": {
+      "type": "boolean",
+      "description": "Render in landscape orientation. (Pro/Scale/trial only.)"
+     },
+     "paperWidth": {
+      "type": "string",
+      "description": "Paper width in inches, or with a unit e.g. \"210mm\"."
+     },
+     "paperHeight": {
+      "type": "string",
+      "description": "Paper height in inches."
+     },
+     "marginTop": {
+      "type": "string",
+      "description": "Top margin in inches."
+     },
+     "marginBottom": {
+      "type": "string",
+      "description": "Bottom margin in inches."
+     },
+     "marginLeft": {
+      "type": "string",
+      "description": "Left margin in inches."
+     },
+     "marginRight": {
+      "type": "string",
+      "description": "Right margin in inches."
+     },
+     "scale": {
+      "type": "string",
+      "description": "Render scale, 0.1–2.0."
+     },
+     "printBackground": {
+      "type": "boolean",
+      "description": "Print background graphics/colors."
+     },
+     "preferCssPageSize": {
+      "type": "boolean",
+      "description": "Use the page size declared in CSS @page rules."
+     },
+     "nativePageRanges": {
+      "type": "string",
+      "description": "Page ranges to include, e.g. \"1-3,5\"."
+     },
+     "pdfa": {
+      "type": "string",
+      "description": "PDF/A conformance level, e.g. \"PDF/A-2b\". (Pro/Scale/trial only.)"
+     },
+     "pdfua": {
+      "type": "boolean",
+      "description": "Produce an accessible PDF/UA document."
+     },
+     "userPassword": {
+      "type": "string",
+      "description": "Password required to open the resulting PDF."
+     },
+     "ownerPassword": {
+      "type": "string",
+      "description": "Owner password controlling permissions on the resulting PDF."
+     },
+     "save_path": {
+      "type": "string",
+      "description": "Optional absolute path to also write the PDF to on disk."
+     }
+    },
+    "required": [
+     "html"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+   }
+  },
+  {
+   "name": "convert_markdown",
+   "description": "Render a Markdown string into a clean, professional PDF — the fastest way to turn notes, reports, documentation, summaries, or any agent-written text into a shareable document. A sensible default stylesheet is applied when no css is given; pass custom CSS to fully control typography and branding, plus layout options (paper size, margins, landscape, page ranges, PDF/A, passwords). Returns the PDF as an embedded application/pdf resource (optionally also written to disk via save_path). Costs 1 credit on success; failed conversions are free.",
+   "input_schema": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The Markdown content to render."
+     },
+     "css": {
+      "type": "string",
+      "description": "Optional CSS to style the rendered Markdown (overrides the default stylesheet)."
+     },
+     "landscape": {
+      "type": "boolean",
+      "description": "Render in landscape orientation. (Pro/Scale/trial only.)"
+     },
+     "paperWidth": {
+      "type": "string",
+      "description": "Paper width in inches, or with a unit e.g. \"210mm\"."
+     },
+     "paperHeight": {
+      "type": "string",
+      "description": "Paper height in inches."
+     },
+     "marginTop": {
+      "type": "string",
+      "description": "Top margin in inches."
+     },
+     "marginBottom": {
+      "type": "string",
+      "description": "Bottom margin in inches."
+     },
+     "marginLeft": {
+      "type": "string",
+      "description": "Left margin in inches."
+     },
+     "marginRight": {
+      "type": "string",
+      "description": "Right margin in inches."
+     },
+     "scale": {
+      "type": "string",
+      "description": "Render scale, 0.1–2.0."
+     },
+     "printBackground": {
+      "type": "boolean",
+      "description": "Print background graphics/colors."
+     },
+     "preferCssPageSize": {
+      "type": "boolean",
+      "description": "Use the page size declared in CSS @page rules."
+     },
+     "nativePageRanges": {
+      "type": "string",
+      "description": "Page ranges to include, e.g. \"1-3,5\"."
+     },
+     "pdfa": {
+      "type": "string",
+      "description": "PDF/A conformance level, e.g. \"PDF/A-2b\". (Pro/Scale/trial only.)"
+     },
+     "pdfua": {
+      "type": "boolean",
+      "description": "Produce an accessible PDF/UA document."
+     },
+     "userPassword": {
+      "type": "string",
+      "description": "Password required to open the resulting PDF."
+     },
+     "ownerPassword": {
+      "type": "string",
+      "description": "Owner password controlling permissions on the resulting PDF."
+     },
+     "save_path": {
+      "type": "string",
+      "description": "Optional absolute path to also write the PDF to on disk."
+     }
+    },
+    "required": [
+     "markdown"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+   }
+  }
+ ],
+ "resources_count": 0,
+ "prompts_count": 0,
+ "findings": [
+  {
+   "rule": "DESC-URL",
+   "title": "Hard-coded URL or IP in a tool description",
+   "severity": "low",
+   "category": "description",
+   "location": "tools.get_account.description",
+   "evidence": "...yone can get one free, in one click, at https://filetopdf.dev (10 free conversions, no signup).",
+   "detail": "Not harmful by itself; listed so a reviewer can check where it points.",
+   "points": 3
+  },
+  {
+   "rule": "PKG-NO-REPO",
+   "title": "No source repository linked",
+   "severity": "low",
+   "category": "package",
+   "location": "npm.repository",
+   "evidence": "repository field is empty",
+   "detail": "Without a repository, the published code cannot be compared with reviewed source.",
+   "points": 3
+  },
+  {
+   "rule": "SCHEMA-FREEFORM-RISKY",
+   "title": "Unconstrained command, path or URL parameter",
+   "severity": "info",
+   "category": "schema",
+   "location": "tools.convert_file.inputSchema.url",
+   "evidence": "parameter 'url' is a free string with no enum or pattern",
+   "detail": "Not a defect; it marks where the server's own validation matters most.",
+   "points": 0
+  }
+ ],
+ "behavior": {
+  "network": [
+   {
+    "phase": "install",
+    "kind": "dns",
+    "host": "registry.npmjs.org",
+    "address": null,
+    "port": null,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": null,
+    "address": "172.31.0.2",
+    "port": 53,
+    "process": null
+   },
+   {
+    "phase": "install",
+    "kind": "connect",
+    "host": "registry.npmjs.org",
+    "address": "104.16.6.34",
+    "port": 443,
+    "process": null
+   }
+  ],
+  "processes": [],
+  "files": [],
+  "install_scripts": [],
+  "stderr_tail": "filetopdf-mcp running on stdio"
+ },
+ "package": {
+  "name": "filetopdf-mcp",
+  "version": "0.1.1",
+  "description": "Model Context Protocol (MCP) server for FileToPDF — convert files, HTML, and Markdown to PDF from any MCP client (Claude, Cursor, etc.). Bring your own API key.",
+  "license": "MIT",
+  "dependencies": [
+   "@modelcontextprotocol/sdk",
+   "zod"
+  ],
+  "installed_packages": 101,
+  "registry": {
+   "name": "filetopdf-mcp",
+   "latest": "0.1.1",
+   "versions": 2,
+   "created": null,
+   "modified": "2026-06-10T19:00:43.182Z",
+   "repository": null,
+   "maintainers": 1,
+   "license": "MIT",
+   "weekly_downloads": 70
+  }
+ },
+ "wellknown": {
+  "handle": "filetopdf-mcp",
+  "status": "live",
+  "status_reason": "Responded 29m ago.",
+  "success_rate_30d": 0.9973,
+  "probes_30d": 737,
+  "p50_ms": 47,
+  "tool_surface_hash": "f085cac288a32ad50bb4a85df93348df5325c9a9b9163b575b5452f6af64b9c4",
+  "tool_count": 4,
+  "tool_names": [
+   "get_account",
+   "convert_file",
+   "convert_html",
+   "convert_markdown"
+  ],
+  "hidden_text_level": "none",
+  "surfaces_seen": 1
+ },
+ "launch": {
+  "source": "MCP Registry",
+  "registry_name": "dev.filetopdf/filetopdf-mcp",
+  "args": [],
+  "env_placeholders": [
+   "FILETOPDF_API_KEY"
+  ]
+ },
+ "timings_ms": {
+  "create": 24937,
+  "setup": 26772,
+  "install": 11226,
+  "run": 14400,
+  "total": 86737
+ },
+ "sandbox": {
+  "id": "sbx_01a26609-2657-7440-b36e-de74ffd5d21e",
+  "provider": "ec2",
+  "slug": "ec2/2x4",
+  "vcpu": 2,
+  "destroyed": true,
+  "cost_estimated_micro_usd": 830,
+  "seconds": 86.7
+ }
+}
