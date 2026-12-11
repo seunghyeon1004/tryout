@@ -5,8 +5,11 @@ analyzes them.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import time
+from pathlib import Path
 from dataclasses import dataclass, field
 from urllib.parse import quote
 
@@ -52,8 +55,25 @@ def target_for(record: dict) -> str | None:
     return None
 
 
+def record_target(rec: dict) -> tuple[str | None, str | None]:
+    """(target, registry_name) for a full Wellknown agent record. npm packages win: they can be sandboxed."""
+    decl = rec.get("declared") or {}
+    eps = decl.get("endpoints") or []
+    reg = (decl.get("extra") or {}).get("registryName")
+    for e in eps:
+        if (e.get("url") or "").startswith("npm:"):
+            return e["url"], reg
+    pkg = (rec.get("observed") or {}).get("package") or {}
+    if pkg.get("registry") == "npm" and pkg.get("name"):
+        return f"npm:{pkg['name']}", reg
+    for e in eps:
+        if (e.get("url") or "").startswith("https://") and "mcp" in (e.get("type") or "mcp"):
+            return e["url"], reg
+    return None, reg
+
+
 class WellknownClient:
-    def __init__(self, api_key: str | None = None, base_url: str = BASE_URL, timeout: float = 20.0,
+    def __init__(self, api_key: str | None = None, base_url: str = BASE_URL, timeout: float = 60.0,
                  transport: httpx.BaseTransport | None = None):
         headers = {"User-Agent": "tryout/0.1", "Accept": "application/json"}
         key = api_key or os.environ.get("WELLKNOWN_API_KEY")
@@ -64,7 +84,31 @@ class WellknownClient:
     def close(self) -> None:
         self._http.close()
 
+    def __enter__(self) -> "WellknownClient":
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.close()
+
+    CACHE_TTL = 3600
+
+    def _cache_path(self, path: str, params: dict | None) -> Path:
+        key = hashlib.sha1(json.dumps([path, params or {}], sort_keys=True).encode()).hexdigest()[:20]
+        return Path(os.environ.get("TRYOUT_HOME", Path.home() / ".tryout")) / "cache" / f"wk-{key}.json"
+
     def _get(self, path: str, params: dict | None = None) -> dict:
+        cp = self._cache_path(path, params)
+        if cp.exists() and time.time() - cp.stat().st_mtime < self.CACHE_TTL:
+            try:
+                return json.loads(cp.read_text())
+            except ValueError:
+                pass
+        d = self._get_live(path, params)
+        cp.parent.mkdir(parents=True, exist_ok=True)
+        cp.write_text(json.dumps(d))
+        return d
+
+    def _get_live(self, path: str, params: dict | None = None) -> dict:
         for attempt in range(3):
             r = self._http.get(path, params=params)
             if r.status_code == 429 and attempt < 2:

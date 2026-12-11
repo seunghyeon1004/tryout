@@ -558,6 +558,10 @@ def main():
             elif rest[i] == "--env":
                 env_json = rest[i + 1]
                 i += 2
+            elif rest[i] == "--env-file":
+                with open(rest[i + 1]) as f:
+                    env_json = f.read()
+                i += 2
             elif rest[i] == "--":
                 args = rest[i + 1:]
                 break

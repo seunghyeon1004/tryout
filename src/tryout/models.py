@@ -81,6 +81,7 @@ class Report(BaseModel):
     behavior: Behavior | None = None
     package: dict | None = None
     wellknown: dict | None = None
+    launch: dict | None = None
     timings_ms: dict = Field(default_factory=dict)
     sandbox: dict | None = None
 

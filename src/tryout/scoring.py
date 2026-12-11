@@ -34,4 +34,6 @@ def score_findings(findings: list[Finding], handshake_ok: bool) -> tuple[int, st
         verdict = "could_not_run"
     else:
         verdict = "review_first"
+    if verdict == "could_not_run":
+        grade = "-"  # incomplete: we could not watch it run, so no letter grade
     return score, grade, verdict

@@ -9,6 +9,7 @@ import ipaddress
 import json
 import os
 import re
+import shlex
 import tarfile
 import time
 from pathlib import Path
@@ -19,7 +20,8 @@ from .models import Behavior, FileEvent, Finding, NetworkEvent, ProcessEvent, Re
 from .rules import analyze_tools
 from .sandcovery import SandcoveryClient, SandcoveryError
 from .scoring import score_findings
-from .wellknown import WellknownClient, target_for
+from .registry import launch_hints
+from .wellknown import WellknownClient, record_target
 
 HERE = Path(__file__).parent
 HARNESS = HERE / "probe" / "harness.py"
@@ -145,7 +147,7 @@ def package_findings(facts: dict) -> list[Finding]:
 # sandboxed probe
 # ---------------------------------------------------------------------------
 def sandbox_probe(kind: str, spec: str, observe: float = 4.0, server_args: list[str] | None = None,
-                  sc: SandcoveryClient | None = None, log=print) -> dict:
+                  env: dict | None = None, sc: SandcoveryClient | None = None, log=print) -> dict:
     own = sc is None
     sc = sc or SandcoveryClient()
     t0 = time.time()
@@ -168,14 +170,18 @@ def sandbox_probe(kind: str, spec: str, observe: float = 4.0, server_args: list[
             res["timings_ms"]["setup"] = int((time.time() - t) * 1000)
             log(f"setup {res['timings_ms']['setup']} ms: {res['setup'].get('node')} / {res['setup'].get('strace')}")
             t = time.time()
-            r = sc.exec(sbx.id, f"python3 /probe/harness.py install '{install_spec}'", timeout_seconds=250)
+            r = sc.exec(sbx.id, f"python3 /probe/harness.py install {shlex.quote(install_spec)}", timeout_seconds=250)
             res["install"] = _last_json(r.stdout) or {"ok": False, "stderr": (r.stderr or r.stdout)[-600:]}
             res["timings_ms"]["install"] = int((time.time() - t) * 1000)
             log(f"install {res['timings_ms']['install']} ms ok={res['install'].get('ok')}")
             if res["install"].get("ok"):
                 t = time.time()
-                args = " ".join(f"'{a}'" for a in (server_args or []))
-                cmd = f"python3 /probe/harness.py run --observe {observe}" + (f" -- {args}" if args else "")
+                args = " ".join(shlex.quote(a) for a in (server_args or []))
+                cmd = f"python3 /probe/harness.py run --observe {observe}"
+                if env:
+                    sc.put_file(sbx.id, "/probe/env.json", json.dumps(env).encode())
+                    cmd += " --env-file /probe/env.json"
+                cmd += f" -- {args}" if args else ""
                 r = sc.exec(sbx.id, cmd, timeout_seconds=120)
                 res["run"] = _last_json(r.stdout) or {"handshake_ok": False, "stderr_tail": (r.stderr or "")[-800:]}
                 res["timings_ms"]["run"] = int((time.time() - t) * 1000)
@@ -336,12 +342,13 @@ def vet(target: str, observe: float = 4.0, server_args: list[str] | None = None,
         wk: WellknownClient | None = None, log=print) -> Report:
     kind, spec = classify_target(target)
     wk_facts = None
+    registry_name = None
     own_wk = wk is None
     wk = wk or WellknownClient()
     try:
         if kind == "wellknown":
             rec = wk.agent(spec)
-            resolved = target_for(rec) or target_for({"primaryEndpointUrl": (rec.get("endpoints") or [{}])[0].get("url", "")})
+            resolved, registry_name = record_target(rec)
             if not resolved:
                 raise ValueError(f"Wellknown record '{spec}' has no npm package or https endpoint Tryout can vet")
             wk_facts = wk.observed_facts(spec)
@@ -363,8 +370,20 @@ def vet(target: str, observe: float = 4.0, server_args: list[str] | None = None,
     sandbox = None
     resources = prompts = 0
 
+    launch = None
+    env: dict = {}
+    if kind == "npm":
+        pkg_name = re.sub(r"(?<!^)@[^/]*$", "", spec)
+        hints = launch_hints(pkg_name, registry_name)
+        if hints:
+            launch = {"source": "MCP Registry", "registry_name": hints.get("registry_name"),
+                      "args": hints.get("args") or [], "env_placeholders": sorted(hints.get("env") or {})}
+            env = hints.get("env") or {}
+            if not server_args:
+                server_args = hints.get("args") or []
+            log(f"launch hints from MCP Registry: args={server_args} env={sorted(env)}")
     if kind in ("npm", "fixture"):
-        probe = sandbox_probe(kind, spec, observe=observe, server_args=server_args, log=log)
+        probe = sandbox_probe(kind, spec, observe=observe, server_args=server_args, env=env, log=log)
         sandbox = probe.get("sandbox")
         timings = probe.get("timings_ms", {})
         run = probe.get("run") or {}
@@ -428,7 +447,7 @@ def vet(target: str, observe: float = 4.0, server_args: list[str] | None = None,
         server_name=server_info.get("name"), server_version=server_info.get("version"), protocol_version=proto,
         handshake_ok=handshake_ok, tools=tools, resources_count=resources, prompts_count=prompts,
         findings=sorted(findings, key=lambda f: (-f.points, f.rule)), behavior=behavior, package=package,
-        wellknown=wk_facts, timings_ms=timings, sandbox=sandbox,
+        wellknown=wk_facts, timings_ms=timings, sandbox=sandbox, launch=launch,
     )
     rep.summary = _summary(rep)
     if save:
