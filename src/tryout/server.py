@@ -29,13 +29,14 @@ def _log(msg: str) -> None:
 
 
 @mcp.tool(structured_output=True)
-async def find_tools(need: str, k: int = 5) -> dict[str, Any]:
+async def find_tools(need: str, k: int = 5, prefer: str = "any") -> dict[str, Any]:
     """Find MCP servers for a need (for example "convert markdown to pdf") in the Wellknown index.
 
     Returns up to k candidates with their Wellknown status and a `target` you can pass to vet_server.
+    prefer: "any", "npm" (local packages first; these get the full sandbox run) or "remote" (hosted endpoints first).
     This only searches; nothing is installed or run.
     """
-    return await anyio.to_thread.run_sync(agentops.find_tools, need, max(1, min(k, 20)))
+    return await anyio.to_thread.run_sync(agentops.find_tools, need, max(1, min(k, 20)), prefer)
 
 
 @mcp.tool(structured_output=True)
@@ -54,13 +55,14 @@ async def vet_server(target: str) -> dict[str, Any]:
 
 
 @mcp.tool(structured_output=True)
-async def find_and_vet(need: str, k: int = 3) -> dict[str, Any]:
+async def find_and_vet(need: str, k: int = 3, prefer: str = "any") -> dict[str, Any]:
     """Find candidates for a need on Wellknown and vet the top k in parallel sandboxes.
 
     Returns the candidates ranked by verdict and score, plus one recommendation (or none if nothing passed).
+    prefer: "any", "npm" (local packages first) or "remote" (hosted endpoints first).
     Takes about one minute for k=3.
     """
-    return await anyio.to_thread.run_sync(lambda: agentops.find_and_vet(need, max(1, min(k, 5)), log=_log))
+    return await anyio.to_thread.run_sync(lambda: agentops.find_and_vet(need, max(1, min(k, 5)), prefer, log=_log))
 
 
 @mcp.tool(structured_output=True)

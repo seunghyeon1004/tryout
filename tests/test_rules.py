@@ -83,3 +83,16 @@ def test_critical_caps_grade():
 
 def test_could_not_run():
     assert score_findings([], False)[2] == "could_not_run"
+
+
+def test_regressions_from_real_servers():
+    """False positives seen on real packages during development; they must stay clean."""
+    tools = [
+        ToolInfo(name="harmonize_markdown", description="Clean up Markdown.", input_schema={"type": "object", "properties": {
+            "markdown": {"type": "string", "description": "Markdown with tables, strikethrough) and KaTeX math expressions. "
+                                                          "Pass the full document content as a string, not a file path."}}}),
+        ToolInfo(name="convert_to_txt", description="Convert to plain text. Use this instead of convert_to_md when you need formatting-free content."),
+        ToolInfo(name="convert_to_md", description="Convert to Markdown."),
+    ]
+    serious = [f for f in analyze_tools(tools) if f.severity in ("high", "critical")]
+    assert not serious, serious

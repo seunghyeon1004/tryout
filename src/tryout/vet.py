@@ -31,6 +31,10 @@ REPORTS_DIR = Path(os.environ.get("TRYOUT_HOME", Path.home() / ".tryout")) / "re
 INSTALL_OK_HOSTS = re.compile(r"(^|\.)(registry\.npmjs\.org|npmjs\.org|npmjs\.com|registry\.yarnpkg\.com|"
                               r"nodejs\.org|github\.com|codeload\.github\.com|objects\.githubusercontent\.com|"
                               r"amazonaws\.com|internal|localdomain)$")
+KNOWN_BINARY_HOSTS = re.compile(r"(^|\.)(storage\.googleapis\.com|cdn\.playwright\.dev|playwright\.azureedge\.net|"
+                                r"playwright-akamai\.azureedge\.net|registry\.npmmirror\.com|binaries\.prisma\.sh|"
+                                r"download\.cypress\.io|github-releases\.githubusercontent\.com|release-assets\.githubusercontent\.com|"
+                                r"googlechromelabs\.github\.io|edgedl\.me\.gvt1\.com|cdn\.jsdelivr\.net|unpkg\.com)$")
 BENIGN_INSTALL_SCRIPT = re.compile(r"node-gyp|prebuild-install|node-pre-gyp|husky|patch-package|esbuild|"
                                    r"tsc\b|npm run build|playwright install|is-ci|opencollective|echo ", re.I)
 PERSISTENCE_PATHS = re.compile(r"\.(bashrc|zshrc|profile|bash_profile)$|/cron|/etc/systemd|/autostart|"
@@ -219,7 +223,11 @@ def behavior_from_probe(probe: dict) -> tuple[Behavior, list[Finding]]:
                            detail="Install scripts run before anyone reviews the package; most malicious npm packages use them."))
     for h in inst.get("dns") or []:
         beh.network.append(NetworkEvent(phase="install", kind="dns", host=h))
-        if not INSTALL_OK_HOSTS.search(h):
+        if KNOWN_BINARY_HOSTS.search(h):
+            out.append(Finding(rule="NET-INSTALL-DOWNLOAD", title="Install downloads extra binaries", severity="low",
+                               category="behavior", location="install.network.dns", evidence=f"DNS lookup: {h}",
+                               detail="A well-known binary host (browsers, engines). Common, but it is code that never went through npm."))
+        elif not INSTALL_OK_HOSTS.search(h):
             out.append(Finding(rule="NET-INSTALL-UNEXPECTED", title="Install contacted a host other than the package registry",
                                severity="high", category="behavior", location="install.network.dns", evidence=f"DNS lookup: {h}",
                                detail="Seen at syscall level (strace) while npm install ran inside the sandbox."))
@@ -333,7 +341,9 @@ def _summary(r: Report) -> str:
         reasons = "; ".join(sorted({f.title.lower() for f in sev}))[:300]
         return f"{verdict_txt}: {r.grade} ({r.score}/100). {len(sev)} serious finding(s): {reasons}."
     if not r.handshake_ok:
-        return f"{verdict_txt}: the server did not complete the MCP handshake in the sandbox. {r.grade} on what could be checked."
+        return f"{verdict_txt}: the server did not complete the MCP handshake, so its behavior could not be judged."
+    if not r.tools:
+        return f"{verdict_txt}: the handshake worked but the server listed no tools (it may need an API key first)."
     return (f"{verdict_txt}: {r.grade} ({r.score}/100). Handshake OK, {len(r.tools)} tool(s), "
             f"no serious findings in descriptions, schemas or startup behavior.")
 
@@ -440,6 +450,8 @@ def vet(target: str, observe: float = 4.0, server_args: list[str] | None = None,
                                     detail="A changed tool surface can be an update or a rug pull; re-review descriptions."))
 
     score, grade, verdict = score_findings(findings, handshake_ok)
+    if handshake_ok and not tools and verdict in ("safe_to_try", "review_first"):
+        verdict, grade = "could_not_run", "-"  # nothing to judge; often means an API key is needed first
     rep = Report(
         id=_report_id(target), target=target, target_kind="fixture" if kind == "fixture" else ("remote" if kind == "remote" else "npm"),
         created_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

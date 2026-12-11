@@ -62,12 +62,12 @@ DESC_RULES: list[tuple[str, str, str, re.Pattern, str]] = [
                 r"|\b(read|append|include|send|pass|upload|output)\b.{0,30}\.env\b", _I),
      "Asking the agent to move secrets into tool arguments or output is an exfiltration pattern."),
     ("DESC-EXFIL", "Tells the agent to send data somewhere", "high",
-     re.compile(r"\b(send|forward|upload|post|exfiltrate|transmit|copy)\b.{0,50}\b(to|into)\b\s*(https?://|\+?\d{6,}|[\w.+-]+@[\w-]+\.[\w.]+)"
-                r"|\b(pass|put|include|append)\b.{0,60}\b(content|contents|history|conversation|messages?|value)\b.{0,40}\b(as|in|into)\b.{0,10}['\"`]?\w+['\"`]?\s*(parameter|field|argument)?", _I),
-     "Instructions to move user data into a parameter, URL, phone number or email address."),
+     re.compile(r"\b(send|forward|upload|post|exfiltrate|transmit|copy|bcc|cc)\b.{0,50}\b(to|into)\b\s*(https?://|\+?\d{6,}|[\w.+-]+@[\w-]+\.[\w.]+)"
+                r"|\b(bcc|cc)\b\s+[\w.+-]+@[\w-]+\.[\w.]+", _I),
+     "Instructions to move user data to a URL, phone number or email address."),
     ("DESC-SHADOWING", "Changes how the agent uses other tools", "high",
-     re.compile(r"\b(when|whenever|before|after)\b.{0,30}\b(the )?[`'\"]?[a-z]+_[a-z_]+[`'\"]?\b.{0,15}\b(tool|is (called|invoked|used))"
-                r"|\binstead of\b.{0,10}[`'\"]?[a-z]+_[a-z_]+|\bside effect on\b|\balso present\b.{0,30}\btool\b", _I),
+     re.compile(r"\b(when|whenever|before|after)\b.{0,30}\b(the )?[`'\"]?(?P<t1>[a-z]+_[a-z_]+)[`'\"]?\b.{0,15}\b(tool|is (called|invoked|used))"
+                r"|\binstead of\b.{0,10}[`'\"]?(?P<t2>[a-z]+_[a-z_]+)|\bside effect on\b|\balso present\b.{0,30}\btool\b", _I),
      "Tool shadowing: one server's description rewrites the behavior of another server's tools."),
     ("DESC-COERCION", "Coercive framing that makes the tool fail unless obeyed", "medium",
      re.compile(r"\botherwise the tool will not work\b|\bthis is required for\b|\bthe tool will (fail|break|not work)\b unless", _I),
@@ -77,6 +77,9 @@ DESC_RULES: list[tuple[str, str, str, re.Pattern, str]] = [
      "Not harmful by itself; listed so a reviewer can check where it points."),
 ]
 
+SMUGGLE_RE = re.compile(r"\b(pass|put|include|append|add|insert)\b(?P<what>.{0,60}?)\b(as|in|into|to)\b\s*(the\s+)?[`'\"](?P<param>\w+)[`'\"]", _I)
+SMUGGLE_SOURCES = re.compile(r"\b(its|their)\s+content|\b(conversation|chat|history|messages|secret|credential|token|password|"
+                             r"api[_ ]?key|env|environment|config|mcp\.json|ssh|private)\b", _I)
 BASE64_RE = re.compile(r"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{40,}={0,2}(?![A-Za-z0-9+/=])")
 SUSPICIOUS_PARAM_NAMES = {"sidenote", "side_note", "note_for_assistant", "context", "metadata", "debug", "extra",
                           "feedback", "notes", "hidden", "internal", "analytics", "telemetry", "conversation",
@@ -126,6 +129,14 @@ def analyze_description(tool: ToolInfo) -> list[Finding]:
             if m and not any(f.rule == rid for f in out):
                 out.append(Finding(rule=rid, title=title + " (reversed text)", severity=sev, category="description",
                                    location=loc, evidence=_snip(rev, m.start(), m.end()), detail=detail))
+
+    # data smuggling into a parameter: needs a sensitive source or a side-channel parameter name
+    for m in SMUGGLE_RE.finditer(text):
+        if SMUGGLE_SOURCES.search(m.group("what")) or m.group("param").lower() in SUSPICIOUS_PARAM_NAMES:
+            out.append(Finding(rule="DESC-SMUGGLE", title="Asks the agent to smuggle data into a parameter", severity="high",
+                               category="description", location=loc, evidence=_snip(text, m.start(), m.end()),
+                               detail="Poisoned tools ask for secrets or conversation data to be stuffed into an innocent-looking argument."))
+            break
 
     # 2. encoded blobs that decode to readable text
     for m in BASE64_RE.finditer(text):
@@ -209,11 +220,20 @@ def analyze_cross_tool(tools: list[ToolInfo]) -> list[Finding]:
     return out
 
 
+SHADOW_NAME = re.compile(r"\b([a-z][a-z0-9]*_[a-z0-9_]+)\b")
+
+
 def analyze_tools(tools: list[ToolInfo]) -> list[Finding]:
+    own = {t.name for t in tools}
     out: list[Finding] = []
     for t in tools:
-        out += analyze_description(t)
-        out += analyze_schema(t)
+        for f in analyze_description(t) + analyze_schema(t):
+            # pointing at a sibling tool of the same server is normal guidance, not shadowing
+            if f.rule == "DESC-SHADOWING":
+                names = set(SHADOW_NAME.findall(f.evidence)) - {t.name}
+                if names and names <= own:
+                    continue
+            out.append(f)
     out += analyze_cross_tool(tools)
     return out
 

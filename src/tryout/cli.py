@@ -23,6 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     fv = sub.add_parser("find-and-vet", help="find candidates and vet the top k in parallel")
     fv.add_argument("need")
     fv.add_argument("-k", type=int, default=3)
+    fv.add_argument("--prefer", choices=["any", "npm", "remote"], default="any")
     sub.add_parser("sandboxes", help="list running Sandcovery sandboxes (leak check)")
     sub.add_parser("serve", help="run the Tryout MCP server on stdio")
     a = ap.parse_args(argv)
@@ -42,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "find-and-vet":
         from .agentops import find_and_vet
-        print(json.dumps(find_and_vet(a.need, a.k, log=lambda m: print("  ..", m, file=sys.stderr)), indent=2))
+        print(json.dumps(find_and_vet(a.need, a.k, a.prefer, log=lambda m: print("  ..", m, file=sys.stderr)), indent=2))
         return 0
     if a.cmd == "sandboxes":
         from .sandcovery import SandcoveryClient
