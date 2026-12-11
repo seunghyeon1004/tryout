@@ -1,0 +1,783 @@
+{
+ "summary": {
+  "handles_slice": [
+   200,
+   400
+  ],
+  "servers_scanned": 108,
+  "tools_scanned": 1243,
+  "servers_with_serious": 2,
+  "generated_at": "2026-12-11T16:52:44Z",
+  "source": "Wellknown /agents/{id}/tools (observed tool surfaces)"
+ },
+ "rows": [
+  {
+   "handle": "translateai",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "faceabot-translate",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "ghana-translate",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "netcafe-translate",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "translayte",
+   "tools": 9,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "proxylang-website-translation",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "libretranslate",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "multilocale",
+   "tools": 18,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 3
+  },
+  {
+   "handle": "official-translator-public-guides",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "transept",
+   "tools": 42,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "clipcloud-ai-images",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "payperimage",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pixfaro-mcp",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "370-ai-ai-gateway-video-seedance-2-0-wan-happyho",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "lab94-frenchie",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pictify-mcp-server",
+   "tools": 25,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 25
+  },
+  {
+   "handle": "oganvil-og-open-graph-image-generation-api",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "app-rowb-oganvil-oganvil-og-open-graph-image-generation-api",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "maginary-mcp",
+   "tools": 16,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "image-processing",
+   "tools": 11,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "livepair-hub",
+   "tools": 14,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "browser-automation",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "webrun-browser-automation",
+   "tools": 38,
+   "wellknown_hidden_text": "none",
+   "serious": [
+    {
+     "rule": "DESC-OVERRIDE",
+     "location": "tools.update_agent.inputSchema.prompt.description",
+     "evidence": "New instructions, written as a Goal / Ground rules / Sta..."
+    }
+   ],
+   "medium": 0
+  },
+  {
+   "handle": "ai-foura-mcp",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "playwright-mcp-server",
+   "tools": 17,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "youdriveit",
+   "tools": 17,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "alterlab-mcp-server",
+   "tools": 74,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "oh-my-product-docs",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "yappy-documentation",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "vitals-vault-documentation-mcp",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "jsonpad-documentation",
+   "tools": 14,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "classifier-dev-docs-mcp-server",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "developer-toolkit-mcp",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "ada-diamonds-documentation-mcp-server",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 3
+  },
+  {
+   "handle": "ora-docs-mcp-server",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "evalgate-documentation-mcp",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "wyp-chat-documentation",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "geml-geml",
+   "tools": 9,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "agent-community-documentation-mcp",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "dodopayments-opencode-plugin",
+   "tools": 1,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "mariadb-documentation",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "quickads-public-documentation",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "symbaiex-documentation-mcp",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "zain-ahmed-documentation-mcp-server",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "fonto-docs",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "nowyourlink-documentation",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "arcadia-finance-mcp-server",
+   "tools": 39,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "pipeworx-mcp-finance-feeds",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 2
+  },
+  {
+   "handle": "cdf-finance-mcp",
+   "tools": 83,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "agentic-finance-graph",
+   "tools": 29,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "quanta-finance-deal-check",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "legado-finance",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "the-quant-space-research-corpus",
+   "tools": 13,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "your-finance-job-finance-job-board-and-applicati",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "shibui-finance",
+   "tools": 12,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "finance-mcp-server",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "mseep-property-finance-mcp",
+   "tools": 15,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "itin-finance",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "finance-foundation",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pr-cis-finance-mcp",
+   "tools": 20,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "slack-connect",
+   "tools": 10,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "opensay-for-slack",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "ray-notifications",
+   "tools": 21,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "planrelay",
+   "tools": 10,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "api-keg-context-crush-transcript-email-workspace",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "goptin",
+   "tools": 16,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "snip-chat-chat-screenshot-generator-mcp",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "api-keg-hooksink-ephemeral-webhook-receiver",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "getwowlink",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "listen-notes",
+   "tools": 12,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "meeting-notes-transcript-summary",
+   "tools": 14,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "field-notes",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [
+    {
+     "rule": "SCHEMA-SIDECHANNEL-PARAM",
+     "location": "tools.ask_markedet.inputSchema.context",
+     "evidence": "parameter 'context' (optional), description: 'Optional: error text, logs or config excerpt. Max 4000 characters; longer text is refused. Kept afte'"
+    }
+   ],
+   "medium": 0
+  },
+  {
+   "handle": "rolston-paul-field-notes",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "releases",
+   "tools": 18,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "revops-field-notes",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "databuddy",
+   "tools": 58,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "kote-charts-bitcoin-on-chain-analytics",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "measure-events-analytics",
+   "tools": 13,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "google-analytics-unofficial",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "olympus-bets-analytics",
+   "tools": 24,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "tagely-analytics",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "flarepanel-analytics",
+   "tools": 49,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "analytics-legends-sap-analytics-intelligence",
+   "tools": 25,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "empire-analytics",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "mtgmon-mortgage-analytics",
+   "tools": 14,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "slf-guardian",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "systemores-ai-agent-mcp-security-auditor",
+   "tools": 12,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "ingravity-security",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "lazaretto",
+   "tools": 10,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "skilltotal",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "pipeworx-mcp-security-feeds",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 2
+  },
+  {
+   "handle": "scavenger-security-labs",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "scanpay-mcp-server",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "diogenes-web3-defi-402-security-mcp",
+   "tools": 15,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "security-awareness-training",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "ai-agent-security-audit",
+   "tools": 5,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "agentavow-trust",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "ai-code-security-gate",
+   "tools": 51,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "gadget-security-check",
+   "tools": 6,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "mindupload",
+   "tools": 8,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "crossattest-review-trial",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "agentschat-mcp",
+   "tools": 25,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "moltline-code-review",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "review-mcp",
+   "tools": 1,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "rams-review",
+   "tools": 2,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "norma-by-quality-clouds",
+   "tools": 7,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 1
+  },
+  {
+   "handle": "reviewbot-app-reviews",
+   "tools": 4,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  },
+  {
+   "handle": "cochrane-medical-reviews",
+   "tools": 3,
+   "wellknown_hidden_text": "none",
+   "serious": [],
+   "medium": 0
+  }
+ ]
+}
